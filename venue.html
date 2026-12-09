@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>+N — панель заведения</title><meta name="theme-color" content="#2D55F5"><link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+:root{--bg:#EEF1F7;--surface:#FFFFFF;--surface-2:#F5F7FC;--line:#DCE2EE;--ink:#121829;--muted:#5E6782;--accent:#2D55F5;--accent-ink:#fff;
+--plus:#FFCB2E;--plus-ink:#1A1400;--ok:#0F8F5A;--ok-bg:#E2F5EC;--warn:#B4541A;--warn-bg:#FCEBDD;--bad:#C2333F;
+--shadow:0 1px 2px rgba(18,24,41,.06),0 6px 20px rgba(18,24,41,.06);
+--f-display:"Unbounded","Arial Black",system-ui,sans-serif;--f-body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0C1020;--surface:#151A2D;--surface-2:#1B2138;--line:#2A3150;--ink:#EDF0FA;--muted:#9AA3C2;--accent:#7A93FF;--accent-ink:#0C1020;
+--ok:#4FD39A;--ok-bg:#12352A;--warn:#F2A06A;--warn-bg:#3A2416;--bad:#FF7A85;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;padding:0 max(16px,env(safe-area-inset-left)) 48px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 4px}
+.logo{font-family:var(--f-display);font-weight:800;font-size:24px;text-decoration:none;color:var(--ink);display:flex;gap:6px;align-items:center}
+.logo .n{background:var(--plus);color:var(--plus-ink);border-radius:9px;padding:0 7px;line-height:1.35}
+.logo small{font-family:var(--f-body);font-size:13px;font-weight:700;color:var(--muted);margin-left:6px}
+nav.nav{display:flex;gap:14px;font-size:14px;font-weight:700}nav.nav a{color:var(--muted);text-decoration:none}nav.nav a:hover{color:var(--ink)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,5vw,40px);line-height:1.12;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1 mark{background:var(--plus);color:var(--plus-ink);border-radius:8px;padding:0 6px}
+h2{font-family:var(--f-display);font-weight:700;font-size:20px;margin:0}
+h3{margin:0;font-size:16px}
+p{margin:0}.muted{color:var(--muted)}.lead{font-size:17px;color:var(--muted);max-width:58ch}
+.card{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:12px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.g2,.g3{grid-template-columns:1fr}}
+.kpi{background:var(--surface);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--shadow)}
+.kpi b{font-family:var(--f-display);font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi span{font-size:13px;color:var(--muted);line-height:1.3}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}.btn-plus{background:var(--plus);color:var(--plus-ink)}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}.btn-sm{padding:8px 12px;font-size:13px;border-radius:10px}
+.btn-ok{background:var(--ok);color:#fff}.btn-bad{background:var(--bad);color:#fff}.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.lbl{font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.field input,.field select,.field textarea{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;min-width:0}
+.err{color:var(--bad);font-size:13.5px;font-weight:700;min-height:1em}.okmsg{color:var(--ok);font-weight:800}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}td.num,th.num{text-align:right}
+.pill{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--surface-2);color:var(--muted)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.foot{font-size:12.5px;color:var(--muted);text-align:center}
+
+.wrap{max-width:760px}
+.codein{font-family:var(--f-display);font-size:30px;letter-spacing:.3em;text-align:center}
+.game{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.game:first-child{border-top:0;padding-top:0}
+.guests{display:flex;gap:6px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="logo" href="/">+<span class="n">N</span><small id="vName">панель заведения</small></a><span class="pill" id="promo" hidden></span></header>
+  <div class="card" id="denied" hidden><h2>Нет доступа</h2><p class="muted" id="deniedMsg"></p></div>
+
+  <div id="app" hidden style="display:flex;flex-direction:column;gap:20px">
+    <section class="card">
+      <h2>Отметить гостя</h2>
+      <p class="muted">Гость называет 4-значный код из приложения +N. Сумму чека можно ввести сейчас или оставить пустой.</p>
+      <form id="ci" class="grid g2" novalidate>
+        <div class="field"><label for="code">Код гостя</label><input id="code" class="codein" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000"></div>
+        <div class="field"><label for="bill">Чек гостя, ₸</label><input id="bill" type="number" min="0" inputmode="numeric" placeholder="3000" style="font-size:22px"></div>
+        <button class="btn btn-primary" type="submit" style="grid-column:1/-1">Подтвердить визит</button>
+      </form>
+      <div class="err" id="ciErr"></div><div class="okmsg" id="ciOk"></div>
+    </section>
+
+    <section class="grid g3" id="kpis"></section>
+
+    <section class="card">
+      <div class="row" style="justify-content:space-between"><h2>Игры и гости</h2><button class="btn btn-plus btn-sm" id="newBtn" type="button">+ Свободные места</button></div>
+      <form id="nf" hidden novalidate style="display:flex;flex-direction:column;gap:10px;background:var(--surface-2);border-radius:14px;padding:14px">
+        <div class="field"><label for="nTitle">Игра</label><input id="nTitle" maxlength="70" placeholder="Например: Квиз, ищем игроков в команды"></div>
+        <div class="grid g3">
+          <div class="field"><label for="nCat">Категория</label><select id="nCat"><option value="quiz">Квиз</option><option value="football">Футбол</option><option value="cs2">CS2</option><option value="karaoke">Караоке</option><option value="board">Настолки</option><option value="padel">Падел</option><option value="volley">Волейбол</option><option value="other">Другое</option></select></div>
+          <div class="field"><label for="nWhen">Когда</label><input id="nWhen" type="datetime-local"></div>
+          <div class="field"><label for="nNeed">Свободных мест</label><input id="nNeed" type="number" min="1" max="10" value="4"></div>
+        </div>
+        <div class="field"><label for="nContact">Контакт для гостей</label><input id="nContact" maxlength="60" placeholder="@telegram или телефон"></div>
+        <div class="field"><label for="nNote">Комментарий</label><input id="nNote" maxlength="160" placeholder="Вход, цена, уровень"></div>
+        <div class="err" id="nErr"></div>
+        <div class="row"><button class="btn btn-primary btn-sm" type="submit">Опубликовать в +N</button><button class="btn btn-ghost btn-sm" type="button" id="nCancel">Отмена</button></div>
+      </form>
+      <div id="games"></div>
+    </section>
+
+    <section class="card"><h2>Подтверждённые визиты</h2><div class="tbl" id="cis"></div></section>
+    <p class="foot">Вопросы по оплате и отчётам — команде +N. Эта ссылка — ваш доступ, не публикуйте её.</p>
+  </div>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n||0).toLocaleString("ru-RU");
+const dt=t=>new Date(t).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const q=new URLSearchParams(location.search);const V=q.get("v")||"",K=q.get("k")||"";
+let D=null;
+async function call(post){
+  const r=post?await fetch("/api/venue",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...post,v:V,k:K})})
+              :await fetch(`/api/venue?v=${encodeURIComponent(V)}&k=${encodeURIComponent(K)}`,{cache:"no-store"});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401){$("denied").hidden=false;$("deniedMsg").textContent=j.message;$("app").hidden=true;return null;}
+  if(!r.ok)throw new Error(j.message||"Ошибка");
+  D=j;render();return j;
+}
+function render(){
+  $("app").hidden=false;$("vName").textContent=D.venue.name;document.title="+N — "+D.venue.name;
+  $("promo").hidden=!(D.venue.promoUntil>Date.now());$("promo").className="pill ok";$("promo").textContent="Продвижение до "+new Date(D.venue.promoUntil).toLocaleDateString("ru-RU");
+  const t=D.totals;
+  $("kpis").innerHTML=[[fmt(D.month.guests),"гостей от +N в этом месяце"],[fmt(D.month.gmv)+" ₸","выручка с этих гостей"],[fmt(D.due)+" ₸",`комиссия ${D.config.commission}% к оплате`],
+    [fmt(t.seatsFilled)+(t.seatsOpen?" / "+fmt(t.seatsOpen):""),"мест закрыто через +N"],[t.fillRate==null?"—":t.fillRate+"%","заполняемость"],[fmt(t.checkins),"визитов по коду всего"]]
+    .map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+  const now=Date.now(),up=D.acts.filter(a=>a.startsAt>now-6*3600e3),past=D.acts.filter(a=>a.startsAt<=now-6*3600e3).reverse().slice(0,10);
+  const g=a=>`<div class="game"><div class="row" style="justify-content:space-between"><b>${esc(a.title)}</b><span class="muted" style="font-size:13px">${dt(a.startsAt)}</span></div>
+    <span class="muted" style="font-size:13px">${a.byVenue?"Опубликовано вами":"Организатор: "+esc(a.organizer)} · через +N: ${a.guests.length} из ${a.need}</span>
+    <div class="guests">${a.guests.map(x=>`<span class="pill ${x.checkedIn?"ok":""}">${x.checkedIn?"✓ ":""}${esc(x.name)}${x.bill?" · "+fmt(x.bill)+" ₸":""}</span>`).join("")||`<span class="muted" style="font-size:13px">Пока никто не присоединился</span>`}</div>
+    ${a.byVenue&&a.startsAt>now?`<div><button class="btn btn-ghost btn-sm" data-del="${esc(a.id)}" type="button">Снять с публикации</button></div>`:""}</div>`;
+  $("games").innerHTML=(up.length?up.map(g).join(""):`<p class="muted">Ближайших игр нет. Опубликуйте свободные места, и люди рядом увидят их в ленте.</p>`)+
+    (past.length?`<details style="margin-top:10px"><summary class="muted" style="font-weight:800;cursor:pointer">Прошедшие игры</summary>${past.map(g).join("")}</details>`:"");
+  $("cis").innerHTML=D.checkins.length?`<table><tr><th>Когда</th><th>Гость</th><th>Игра</th><th class="num">Чек</th><th class="num">Комиссия</th><th>Статус</th></tr>`+
+    D.checkins.map(c=>`<tr><td>${dt(c.at)}</td><td>${esc(c.name)}</td><td>${esc(c.actTitle)}</td><td class="num">${fmt(c.bill)} ₸</td><td class="num">${fmt(c.commission)} ₸</td><td><span class="pill ${c.settled?"ok":"warn"}">${c.settled?"оплачено":"к оплате"}</span></td></tr>`).join("")+`</table>`
+    :`<p class="muted">Визитов пока нет. Когда гость назовёт код, он появится здесь.</p>`;
+}
+$("code").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,4);});
+$("ci").addEventListener("submit",async e=>{
+  e.preventDefault();$("ciErr").textContent="";$("ciOk").textContent="";
+  const code=$("code").value;if(code.length!==4){$("ciErr").textContent="Код гостя — 4 цифры.";return;}
+  try{const j=await call({action:"checkin",code,bill:+$("bill").value||0});if(j){$("ciOk").textContent="✓ "+j.ok;$("code").value="";$("bill").value="";$("code").focus();}}
+  catch(err){$("ciErr").textContent=err.message;}
+});
+$("newBtn").onclick=()=>{const d=new Date(Date.now()+3*3600e3);d.setMinutes(0,0,0);$("nWhen").value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);$("nf").hidden=false;$("nTitle").focus();};
+$("nCancel").onclick=()=>{$("nf").hidden=true;};
+$("nf").addEventListener("submit",async e=>{
+  e.preventDefault();$("nErr").textContent="";
+  const act={title:$("nTitle").value.trim(),cat:$("nCat").value,startsAt:new Date($("nWhen").value).getTime(),need:+$("nNeed").value||1,have:0,contact:$("nContact").value.trim(),note:$("nNote").value.trim()};
+  if(!act.title||!act.startsAt||!act.contact){$("nErr").textContent="Заполните игру, время и контакт.";return;}
+  try{await call({action:"create",act});$("nf").hidden=true;$("nTitle").value="";$("nNote").value="";}catch(err){$("nErr").textContent=err.message;}
+});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-del]");if(!b)return;try{await call({action:"delete",id:b.dataset.del});}catch(err){$("ciErr").textContent=err.message;}});
+if(!V||!K){$("denied").hidden=false;$("deniedMsg").textContent="Откройте панель по ссылке, которую прислала команда +N.";}
+else{call().catch(e=>{$("denied").hidden=false;$("deniedMsg").textContent=e.message;});setInterval(()=>{if(document.visibilityState==="visible"&&!$("app").hidden)call().catch(()=>{});},20000);}
+})();
+</script>
+</body>
+</html>

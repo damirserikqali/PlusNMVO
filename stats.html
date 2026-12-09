@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>+N — открытая статистика пилота в Алматы</title>
+<meta name="description" content="Живые метрики пилота +N: сколько планов создано, сколько свободных мест заполнено, доходимость и подтверждённые визиты в заведения-партнёры.">
+<meta name="theme-color" content="#2D55F5"><link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+:root{--bg:#EEF1F7;--surface:#FFFFFF;--surface-2:#F5F7FC;--line:#DCE2EE;--ink:#121829;--muted:#5E6782;--accent:#2D55F5;--accent-ink:#fff;
+--plus:#FFCB2E;--plus-ink:#1A1400;--ok:#0F8F5A;--ok-bg:#E2F5EC;--warn:#B4541A;--warn-bg:#FCEBDD;--bad:#C2333F;
+--shadow:0 1px 2px rgba(18,24,41,.06),0 6px 20px rgba(18,24,41,.06);
+--f-display:"Unbounded","Arial Black",system-ui,sans-serif;--f-body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0C1020;--surface:#151A2D;--surface-2:#1B2138;--line:#2A3150;--ink:#EDF0FA;--muted:#9AA3C2;--accent:#7A93FF;--accent-ink:#0C1020;
+--ok:#4FD39A;--ok-bg:#12352A;--warn:#F2A06A;--warn-bg:#3A2416;--bad:#FF7A85;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;padding:0 max(16px,env(safe-area-inset-left)) 48px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 4px}
+.logo{font-family:var(--f-display);font-weight:800;font-size:24px;text-decoration:none;color:var(--ink);display:flex;gap:6px;align-items:center}
+.logo .n{background:var(--plus);color:var(--plus-ink);border-radius:9px;padding:0 7px;line-height:1.35}
+.logo small{font-family:var(--f-body);font-size:13px;font-weight:700;color:var(--muted);margin-left:6px}
+nav.nav{display:flex;gap:14px;font-size:14px;font-weight:700}nav.nav a{color:var(--muted);text-decoration:none}nav.nav a:hover{color:var(--ink)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,5vw,40px);line-height:1.12;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1 mark{background:var(--plus);color:var(--plus-ink);border-radius:8px;padding:0 6px}
+h2{font-family:var(--f-display);font-weight:700;font-size:20px;margin:0}
+h3{margin:0;font-size:16px}
+p{margin:0}.muted{color:var(--muted)}.lead{font-size:17px;color:var(--muted);max-width:58ch}
+.card{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:12px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.g2,.g3{grid-template-columns:1fr}}
+.kpi{background:var(--surface);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--shadow)}
+.kpi b{font-family:var(--f-display);font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi span{font-size:13px;color:var(--muted);line-height:1.3}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}.btn-plus{background:var(--plus);color:var(--plus-ink)}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}.btn-sm{padding:8px 12px;font-size:13px;border-radius:10px}
+.btn-ok{background:var(--ok);color:#fff}.btn-bad{background:var(--bad);color:#fff}.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.lbl{font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.field input,.field select,.field textarea{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;min-width:0}
+.err{color:var(--bad);font-size:13.5px;font-weight:700;min-height:1em}.okmsg{color:var(--ok);font-weight:800}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}td.num,th.num{text-align:right}
+.pill{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--surface-2);color:var(--muted)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.foot{font-size:12.5px;color:var(--muted);text-align:center}
+
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+dl{margin:0;display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:8px 16px;font-size:14px}dt{font-weight:800}dd{margin:0;color:var(--muted)}
+@media(max-width:560px){dl{grid-template-columns:1fr}dd{margin-bottom:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="logo" href="/">+<span class="n">N</span><small>статистика пилота</small></a>
+    <nav class="nav"><a href="/">Приложение</a><a href="/venues.html">Заведениям</a></nav></header>
+
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <h1>Открытые метрики <mark>+N</mark></h1>
+    <p class="lead">Живые данные пилота в Алматы, без ручных правок. Считаются напрямую из базы приложения и обновляются раз в минуту.</p>
+    <p class="muted" id="upd">Загружаем…</p>
+  </section>
+
+  <section class="grid g4" id="kpis"></section>
+
+  <section class="card">
+    <div class="row" style="justify-content:space-between"><h2>Последние 14 дней</h2>
+      <div class="legend"><span><i style="background:var(--accent)"></i>Посетители</span><span><i style="background:var(--plus)"></i>Нажали «Иду»</span><span><i style="background:var(--ok)"></i>Визиты по коду</span></div></div>
+    <svg class="chart" id="chart" viewBox="0 0 900 260" role="img" aria-label="Посетители, участия и подтверждённые визиты по дням"></svg>
+  </section>
+
+  <section class="grid g2">
+    <div class="card"><h2>Заведения-партнёры</h2><div id="partners" class="muted">—</div></div>
+    <div class="card"><h2>Спрос со стороны заведений</h2><div id="b2b"></div></div>
+  </section>
+
+  <section class="card">
+    <h2>Как считаем</h2>
+    <dl>
+      <dt>План</dt><dd>Активность, которую опубликовал организатор или заведение: что, где, когда и сколько людей не хватает.</dd>
+      <dt>Заполняемость мест</dt><dd>Сколько свободных мест закрыто через +N от всех мест, которые искали.</dd>
+      <dt>Доходимость</dt><dd>Доля участников, которые реально пришли. Источник — отметки организатора «Пришёл / Не пришёл» и чек-ины в заведениях.</dd>
+      <dt>Визит по коду</dt><dd>Гость назвал свой 4-значный код на входе, и заведение подтвердило его в панели +N. Только за такие визиты заведение платит 5%.</dd>
+      <dt>Письмо о намерениях</dt><dd>Заявка заведения, где оно подтвердило готовность пройти пилот и платить 5% после него.</dd>
+    </dl>
+  </section>
+  <p class="foot">+N · Алматы · KBTU</p>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const fmt=n=>n==null?"—":Number(n).toLocaleString("ru-RU");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function chart(daily){
+  const W=900,H=260,P={l:36,r:8,t:12,b:30},n=daily.length,gw=(W-P.l-P.r)/n,bw=Math.min(16,(gw-8)/3);
+  const max=Math.max(4,...daily.flatMap(d=>[d.visitors,d.joins,d.checkins]));
+  const y=v=>H-P.b-(H-P.t-P.b)*v/max;
+  let s="";
+  for(let i=0;i<=4;i++){const v=Math.round(max*i/4),yy=y(v);s+=`<line x1="${P.l}" x2="${W-P.r}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${P.l-6}" y="${yy+4}" font-size="11" text-anchor="end" fill="var(--muted)">${v}</text>`;}
+  daily.forEach((d,i)=>{
+    const x0=P.l+i*gw+(gw-bw*3-4)/2;
+    [["visitors","var(--accent)"],["joins","var(--plus)"],["checkins","var(--ok)"]].forEach(([k,c],j)=>{
+      const v=d[k];if(!v)return;s+=`<rect x="${x0+j*(bw+2)}" y="${y(v)}" width="${bw}" height="${H-P.b-y(v)}" rx="3" fill="${c}"><title>${d.day}: ${v}</title></rect>`;});
+    if((n-1-i)%2===0||n<=8)s+=`<text x="${P.l+i*gw+gw/2}" y="${H-10}" font-size="11" text-anchor="middle" fill="var(--muted)">${d.day.slice(8)}.${d.day.slice(5,7)}</text>`;
+  });
+  $("chart").innerHTML=s;
+}
+async function load(){
+  try{
+    const r=await fetch("/api/stats",{cache:"no-store"});const d=await r.json();if(!r.ok)throw new Error(d.message);
+    const K=[[fmt(d.plans),"планов опубликовано"],[fmt(d.seatsFilled)+(d.seatsOpen?` / ${fmt(d.seatsOpen)}`:""),"свободных мест закрыто через +N"],
+      [d.fillRate==null?"—":d.fillRate+"%","заполняемость мест"],[d.showRate==null?"—":d.showRate+"%",`доходимость${d.marked?` (${d.marked} отметок)`:""}`],
+      [fmt(d.people),"уникальных участников"],[fmt(d.visitors14),"посетителей за 14 дней"],[fmt(d.checkins),"визитов в заведения по коду"],[fmt(d.venues),"заведений-партнёров"]];
+    $("kpis").innerHTML=K.map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+    chart(d.daily||[]);
+    $("partners").innerHTML=d.partners&&d.partners.length?`<ul style="margin:0;padding-left:18px">${d.partners.map(p=>`<li><b style="color:var(--ink)">${esc(p.name)}</b> · ${esc(p.type)} · ${esc(p.district)}</li>`).join("")}</ul>`:"Подключаем первые заведения. <a href=\"/venues.html\">Стать партнёром →</a>";
+    $("b2b").innerHTML=`<div class="grid g3"><div class="kpi" style="box-shadow:none;background:var(--surface-2)"><b>${fmt(d.venueLeads)}</b><span>заявок от заведений</span></div><div class="kpi" style="box-shadow:none;background:var(--surface-2)"><b>${fmt(d.lois)}</b><span>писем о намерениях</span></div><div class="kpi" style="box-shadow:none;background:var(--surface-2)"><b>${fmt(d.partnerPlans)}</b><span>планов в заведениях-партнёрах</span></div></div>`;
+    $("upd").textContent=`Обновлено ${new Date(d.updatedAt).toLocaleString("ru-RU",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}`+(d.since?` · пилот идёт с ${new Date(d.since).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})}`:"");
+  }catch(e){$("upd").textContent="Не удалось загрузить данные. Обновите страницу.";}
+}
+load();setInterval(load,60e3);
+})();
+</script>
+</body>
+</html>

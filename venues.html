@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>+N для заведений — заполняем пустые места на играх в Алматы</title>
+<meta name="description" content="Квиз-бары, мини-поля, караоке и компьютерные клубы: +N приводит людей, которых не хватает командам. 7 дней бесплатно, потом 5% с чека только подтверждённых гостей.">
+<meta name="theme-color" content="#2D55F5"><link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+:root{--bg:#EEF1F7;--surface:#FFFFFF;--surface-2:#F5F7FC;--line:#DCE2EE;--ink:#121829;--muted:#5E6782;--accent:#2D55F5;--accent-ink:#fff;
+--plus:#FFCB2E;--plus-ink:#1A1400;--ok:#0F8F5A;--ok-bg:#E2F5EC;--warn:#B4541A;--warn-bg:#FCEBDD;--bad:#C2333F;
+--shadow:0 1px 2px rgba(18,24,41,.06),0 6px 20px rgba(18,24,41,.06);
+--f-display:"Unbounded","Arial Black",system-ui,sans-serif;--f-body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0C1020;--surface:#151A2D;--surface-2:#1B2138;--line:#2A3150;--ink:#EDF0FA;--muted:#9AA3C2;--accent:#7A93FF;--accent-ink:#0C1020;
+--ok:#4FD39A;--ok-bg:#12352A;--warn:#F2A06A;--warn-bg:#3A2416;--bad:#FF7A85;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;padding:0 max(16px,env(safe-area-inset-left)) 48px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 4px}
+.logo{font-family:var(--f-display);font-weight:800;font-size:24px;text-decoration:none;color:var(--ink);display:flex;gap:6px;align-items:center}
+.logo .n{background:var(--plus);color:var(--plus-ink);border-radius:9px;padding:0 7px;line-height:1.35}
+.logo small{font-family:var(--f-body);font-size:13px;font-weight:700;color:var(--muted);margin-left:6px}
+nav.nav{display:flex;gap:14px;font-size:14px;font-weight:700}nav.nav a{color:var(--muted);text-decoration:none}nav.nav a:hover{color:var(--ink)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,5vw,40px);line-height:1.12;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1 mark{background:var(--plus);color:var(--plus-ink);border-radius:8px;padding:0 6px}
+h2{font-family:var(--f-display);font-weight:700;font-size:20px;margin:0}
+h3{margin:0;font-size:16px}
+p{margin:0}.muted{color:var(--muted)}.lead{font-size:17px;color:var(--muted);max-width:58ch}
+.card{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:12px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.g2,.g3{grid-template-columns:1fr}}
+.kpi{background:var(--surface);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--shadow)}
+.kpi b{font-family:var(--f-display);font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi span{font-size:13px;color:var(--muted);line-height:1.3}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}.btn-plus{background:var(--plus);color:var(--plus-ink)}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}.btn-sm{padding:8px 12px;font-size:13px;border-radius:10px}
+.btn-ok{background:var(--ok);color:#fff}.btn-bad{background:var(--bad);color:#fff}.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.lbl{font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.field input,.field select,.field textarea{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;min-width:0}
+.err{color:var(--bad);font-size:13.5px;font-weight:700;min-height:1em}.okmsg{color:var(--ok);font-weight:800}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}td.num,th.num{text-align:right}
+.pill{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--surface-2);color:var(--muted)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.foot{font-size:12.5px;color:var(--muted);text-align:center}
+
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:center;padding-top:8px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.mock{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:10px}
+.mock .t{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.mock .code{display:flex;justify-content:space-between;align-items:center;background:var(--surface-2);border:1.5px dashed var(--accent);border-radius:12px;padding:10px 12px}
+.mock .code b{font-family:var(--f-display);font-size:26px;letter-spacing:.2em;color:var(--accent)}
+.steps{counter-reset:s}.step{position:relative;padding-left:46px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:10px;background:var(--plus);color:var(--plus-ink);font-family:var(--f-display);font-weight:800;display:grid;place-items:center}
+.price b{font-family:var(--f-display);font-size:30px}.price .tag{font-size:12px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.price.main{box-shadow:0 0 0 2px var(--accent),var(--shadow)}
+.calc-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:560px){.calc-out{grid-template-columns:1fr}}
+.calc-out div{background:var(--surface-2);border-radius:14px;padding:14px}.calc-out b{display:block;font-family:var(--f-display);font-size:22px;font-variant-numeric:tabular-nums}
+.calc-out span{font-size:13px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.rng{display:flex;justify-content:space-between;font-weight:800}
+details{background:var(--surface);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}summary{font-weight:800;cursor:pointer}details p{margin-top:8px;color:var(--muted)}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--surface-2);border-radius:12px;padding:12px;font-size:14px}
+.check input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="logo" href="/">+<span class="n">N</span><small>для заведений</small></a>
+    <nav class="nav"><a href="/">Приложение</a><a href="/stats.html">Статистика</a></nav></header>
+
+  <section class="hero">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <h1>Пустые места на ваших играх — это <mark>потерянная выручка</mark></h1>
+      <p class="lead">Команды приходят неполными, кто-то отменяет в последний момент. +N приводит людей рядом, которые свободны прямо сегодня, и подтверждает каждого гостя кодом на входе.</p>
+      <div class="row"><a class="btn btn-primary" href="#form">Начать бесплатный пилот</a><a class="btn btn-ghost" href="#calc">Посчитать выгоду</a></div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <span class="t">Так видит гость</span>
+      <b style="font-size:16px">Квиз «Мозгобойня», команда на 6</b>
+      <span class="muted" style="font-size:13px">Сегодня, 20:00 · ✓ Партнёр +N · не хватает +2</span>
+      <div class="code"><span class="muted" style="font-size:12.5px">Код гостя — назовите на входе</span><b>4821</b></div>
+      <span class="t" style="margin-top:6px">Так видите вы</span>
+      <span style="font-size:14px">✓ Айгерим отмечена · чек 3 500 ₸ · комиссия 175 ₸</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Как это работает</h2>
+    <div class="grid g3 steps">
+      <div class="step"><h3>Публикуете игру</h3><p class="muted">В панели +N укажите игру и сколько мест свободно. Или организаторы сами отмечают ваше заведение в своих планах.</p></div>
+      <div class="step"><h3>Люди нажимают «Иду»</h3><p class="muted">Студенты и молодые специалисты рядом видят игру в ленте и получают личный 4-значный код гостя.</p></div>
+      <div class="step"><h3>Отмечаете код на входе</h3><p class="muted">Вводите код и сумму чека в панели. Визит подтверждён, вы платите 5% только с этих чеков.</p></div>
+    </div>
+  </section>
+
+  <section class="grid g3">
+    <div class="card price"><span class="tag">Старт</span><b>0 ₸</b><h3>Пилот 7 дней</h3><p class="muted">Подключаем бесплатно, приводим гостей и в конце недели присылаем отчёт: сколько пришло и на какую сумму.</p></div>
+    <div class="card price main"><span class="tag">Основной тариф</span><b>5%</b><h3>с чека гостя +N</h3><p class="muted">Только за гостей, которые пришли через +N и отметились по коду. Нет гостей — нет оплаты. Счёт раз в месяц, оплата через Kaspi.</p></div>
+    <div class="card price"><span class="tag">По желанию</span><b>10 000 ₸</b><h3>продвижение в месяц</h3><p class="muted">Все ваши игры первыми в ленте и с отметкой «Топ» у людей рядом.</p></div>
+  </section>
+
+  <section class="card" id="calc">
+    <h2>Сколько вы теряете на пустых местах</h2>
+    <div class="grid g3">
+      <div class="field"><span class="lbl">Пустых мест в неделю</span><input type="range" id="cSeats" min="2" max="80" value="20"><div class="rng"><span id="cSeatsV"></span></div></div>
+      <div class="field"><span class="lbl">Средний чек гостя, ₸</span><input type="range" id="cCheck" min="1000" max="10000" step="250" value="3000"><div class="rng"><span id="cCheckV"></span></div></div>
+      <div class="field"><span class="lbl">Сколько мест закроет +N</span><input type="range" id="cFill" min="10" max="80" step="5" value="30"><div class="rng"><span id="cFillV"></span></div></div>
+    </div>
+    <div class="calc-out">
+      <div><b id="oLost"></b><span>сейчас теряете в месяц</span></div>
+      <div><b id="oBack"></b><span>вернёт +N в месяц</span></div>
+      <div><b id="oNet"></b><span>останется у вас после 5%</span></div>
+    </div>
+    <p class="muted" style="font-size:13px">Расчёт: пустые места × 4,3 недели × средний чек. Долю закрытых мест можно проверить на бесплатном пилоте.</p>
+  </section>
+
+  <section class="card">
+    <div class="row" style="justify-content:space-between"><h2>Пилот прямо сейчас</h2><a href="/stats.html" style="font-weight:800;color:var(--accent);text-decoration:none">Вся статистика →</a></div>
+    <div class="grid g4" id="live"></div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <h2>Частые вопросы</h2>
+    <details><summary>Как вы понимаете, что гость пришёл именно от вас?</summary><p>У каждого, кто нажал «Иду» на игру в вашем заведении, есть личный 4-значный код. Вы вводите его в панели +N при входе или на кассе. Без кода визит не засчитывается.</p></details>
+    <details><summary>Что если гость не пришёл?</summary><p>Вы ничего не платите. Комиссия начисляется только за подтверждённые визиты. А гость теряет рейтинг надёжности, поэтому в следующий раз его выберут реже.</p></details>
+    <details><summary>Нужно ли подписывать договор?</summary><p>На пилот — нет. После пилота заключаем простой договор оказания услуг: 5% с чека подтверждённых гостей, акт и счёт раз в месяц.</p></details>
+    <details><summary>Как платить?</summary><p>Раз в месяц присылаем отчёт по визитам и счёт. Оплата переводом через Kaspi. Отчёт всегда доступен в вашей панели.</p></details>
+    <details><summary>Какие заведения подходят?</summary><p>Где играют командами или группами: квизы, мини-футбол, падел, волейбол, караоке, антикафе с настолками, компьютерные клубы.</p></details>
+  </section>
+
+  <section class="card" id="form">
+    <h2>Заявка на бесплатный пилот</h2>
+    <p class="muted">Свяжемся в течение дня, подключим заведение и выдадим ссылку на вашу панель.</p>
+    <form id="lead" novalidate style="display:flex;flex-direction:column;gap:12px">
+      <div class="grid g2">
+        <div class="field"><label for="lName">Название заведения</label><input id="lName" maxlength="80" placeholder="Например: квиз-бар на Абая"></div>
+        <div class="field"><label for="lType">Тип</label><select id="lType"><option>Квиз</option><option>Футбольное поле</option><option>Падел / теннис</option><option>Караоке</option><option>Антикафе / настолки</option><option>Компьютерный клуб</option><option>Другое</option></select></div>
+        <div class="field"><label for="lDistrict">Район</label><select id="lDistrict"></select></div>
+        <div class="field"><label for="lPerson">Ваше имя и должность</label><input id="lPerson" maxlength="60" placeholder="Например: Арман, управляющий"></div>
+        <div class="field"><label for="lContact">Телефон или Telegram</label><input id="lContact" maxlength="80" placeholder="+7 7XX XXX XX XX"></div>
+        <div class="field"><label for="lSeats">Пустых мест в неделю (примерно)</label><input id="lSeats" type="number" min="0" max="500" inputmode="numeric" placeholder="20"></div>
+        <div class="field"><label for="lCheck">Средний чек гостя, ₸</label><input id="lCheck" type="number" min="0" max="100000" inputmode="numeric" placeholder="3000"></div>
+        <div class="field"><label for="lNote">Комментарий</label><input id="lNote" maxlength="300" placeholder="Дни и время игр"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="lIntent"><span><b>Письмо о намерениях.</b> Мы готовы пройти бесплатный 7-дневный пилот и платить 5% с чека гостей +N, если результат нас устроит. Это не договор и ни к чему не обязывает.</span></label>
+      <div class="err" id="lErr"></div>
+      <div class="row"><button class="btn btn-primary" type="submit" id="lBtn">Отправить заявку</button><span class="okmsg" id="lOk" hidden>Заявка отправлена. Свяжемся с вами в течение дня.</span></div>
+    </form>
+  </section>
+  <p class="foot">+N · Алматы · KBTU · <a href="/" style="color:inherit">приложение</a></p>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString("ru-RU");
+const D=["Бостандыкский","Алмалинский","Медеуский","Ауэзовский","Алатауский","Жетысуский","Наурызбайский","Турксибский"];
+$("lDistrict").innerHTML=D.map(d=>`<option>${d}</option>`).join("");
+function calc(){
+  const s=+$("cSeats").value,c=+$("cCheck").value,f=+$("cFill").value/100;
+  $("cSeatsV").textContent=s+" мест";$("cCheckV").textContent=fmt(c)+" ₸";$("cFillV").textContent=Math.round(f*100)+"%";
+  const lost=s*4.3*c,back=lost*f;
+  $("oLost").textContent=fmt(lost)+" ₸";$("oBack").textContent="+"+fmt(back)+" ₸";$("oNet").textContent="+"+fmt(back*0.95)+" ₸";
+}
+["cSeats","cCheck","cFill"].forEach(id=>$(id).addEventListener("input",calc));calc();
+fetch("/api/stats").then(r=>r.json()).then(d=>{
+  const K=[[d.plans,"планов опубликовано"],[d.seatsFilled,"мест закрыто через +N"],[d.fillRate==null?"—":d.fillRate+"%","заполняемость мест"],[d.showRate==null?"—":d.showRate+"%","доходимость"]];
+  $("live").innerHTML=K.map(([b,s])=>`<div class="kpi" style="box-shadow:none;background:var(--surface-2)"><b>${b??"—"}</b><span>${s}</span></div>`).join("");
+}).catch(()=>{$("live").innerHTML=`<p class="muted">Статистика временно недоступна.</p>`;});
+let uid;try{uid=localStorage.getItem("plusn_uid");uid=uid&&JSON.parse(uid);}catch(_){}
+if(!uid){uid="u"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);try{localStorage.setItem("plusn_uid",JSON.stringify(uid));}catch(_){}}
+$("lead").addEventListener("submit",async e=>{
+  e.preventDefault();$("lErr").textContent="";
+  const lead={name:$("lName").value.trim(),type:$("lType").value,district:$("lDistrict").value,person:$("lPerson").value.trim(),contact:$("lContact").value.trim(),
+    seats:+$("lSeats").value||0,check:+$("lCheck").value||0,note:$("lNote").value.trim(),intent:$("lIntent").checked};
+  if(!lead.name){$("lErr").textContent="Укажите название заведения.";$("lName").focus();return;}
+  if(!lead.contact){$("lErr").textContent="Оставьте телефон или Telegram, чтобы мы могли связаться.";$("lContact").focus();return;}
+  $("lBtn").disabled=true;
+  try{const r=await fetch("/api/data",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"venue_lead",uid,lead})});
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||"Ошибка");
+    $("lead").reset();$("lOk").hidden=false;}
+  catch(err){$("lErr").textContent=err.message==="Failed to fetch"?"Нет связи. Проверьте интернет и попробуйте ещё раз.":err.message;}
+  finally{$("lBtn").disabled=false;}
+});
+})();
+</script>
+</body>
+</html>

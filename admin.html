@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>+N — панель команды</title><link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+:root{--bg:#EEF1F7;--surface:#FFFFFF;--surface-2:#F5F7FC;--line:#DCE2EE;--ink:#121829;--muted:#5E6782;--accent:#2D55F5;--accent-ink:#fff;
+--plus:#FFCB2E;--plus-ink:#1A1400;--ok:#0F8F5A;--ok-bg:#E2F5EC;--warn:#B4541A;--warn-bg:#FCEBDD;--bad:#C2333F;
+--shadow:0 1px 2px rgba(18,24,41,.06),0 6px 20px rgba(18,24,41,.06);
+--f-display:"Unbounded","Arial Black",system-ui,sans-serif;--f-body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0C1020;--surface:#151A2D;--surface-2:#1B2138;--line:#2A3150;--ink:#EDF0FA;--muted:#9AA3C2;--accent:#7A93FF;--accent-ink:#0C1020;
+--ok:#4FD39A;--ok-bg:#12352A;--warn:#F2A06A;--warn-bg:#3A2416;--bad:#FF7A85;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;padding:0 max(16px,env(safe-area-inset-left)) 48px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 4px}
+.logo{font-family:var(--f-display);font-weight:800;font-size:24px;text-decoration:none;color:var(--ink);display:flex;gap:6px;align-items:center}
+.logo .n{background:var(--plus);color:var(--plus-ink);border-radius:9px;padding:0 7px;line-height:1.35}
+.logo small{font-family:var(--f-body);font-size:13px;font-weight:700;color:var(--muted);margin-left:6px}
+nav.nav{display:flex;gap:14px;font-size:14px;font-weight:700}nav.nav a{color:var(--muted);text-decoration:none}nav.nav a:hover{color:var(--ink)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,5vw,40px);line-height:1.12;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1 mark{background:var(--plus);color:var(--plus-ink);border-radius:8px;padding:0 6px}
+h2{font-family:var(--f-display);font-weight:700;font-size:20px;margin:0}
+h3{margin:0;font-size:16px}
+p{margin:0}.muted{color:var(--muted)}.lead{font-size:17px;color:var(--muted);max-width:58ch}
+.card{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:12px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.g2,.g3{grid-template-columns:1fr}}
+.kpi{background:var(--surface);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--shadow)}
+.kpi b{font-family:var(--f-display);font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi span{font-size:13px;color:var(--muted);line-height:1.3}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}.btn-plus{background:var(--plus);color:var(--plus-ink)}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}.btn-sm{padding:8px 12px;font-size:13px;border-radius:10px}
+.btn-ok{background:var(--ok);color:#fff}.btn-bad{background:var(--bad);color:#fff}.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.lbl{font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.field input,.field select,.field textarea{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;min-width:0}
+.err{color:var(--bad);font-size:13.5px;font-weight:700;min-height:1em}.okmsg{color:var(--ok);font-weight:800}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}td.num,th.num{text-align:right}
+.pill{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--surface-2);color:var(--muted)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.foot{font-size:12.5px;color:var(--muted);text-align:center}
+
+.wrap{max-width:1180px}
+input.key{min-width:240px}
+.sec{display:flex;flex-direction:column;gap:12px}
+td.wrapcell{white-space:normal;min-width:180px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="logo" href="/">+<span class="n">N</span><small>панель команды · v3</small></a>
+    <nav class="nav"><a href="/stats.html">Публичная статистика</a><a href="/venues.html">Страница заведений</a></nav></header>
+
+  <div class="card row" id="loginBox">
+    <label for="key" class="lbl">Ключ доступа (ADMIN_KEY)</label>
+    <div class="field" style="flex:1"><input id="key" class="key" type="password" autocomplete="current-password"></div>
+    <button class="btn btn-primary" id="loginBtn" type="button">Открыть</button>
+    <span class="err" id="err"></span>
+  </div>
+
+  <div id="dash" hidden style="display:flex;flex-direction:column;gap:20px">
+    <div class="row" style="justify-content:space-between"><span class="muted" id="updated"></span>
+      <div class="row"><span class="okmsg" id="note"></span><button class="btn btn-ghost btn-sm" id="csvBtn" type="button">Метрики по дням (CSV)</button><button class="btn btn-ghost btn-sm" id="reloadBtn" type="button">Обновить</button></div></div>
+    <div class="grid g4" id="kpis"></div>
+
+    <div class="card sec"><h2>Оплаты</h2><p class="muted">Продвижение планов (Kaspi): сверьте перевод по коду в комментарии и подтвердите. Промо заведений и полученные комиссии записываются сюда автоматически.</p><div class="tbl" id="pays"></div></div>
+
+    <div class="card sec"><h2>Заведения-партнёры</h2>
+      <form id="vf" class="grid g4" novalidate>
+        <div class="field"><label for="vfName">Название</label><input id="vfName" maxlength="80"></div>
+        <div class="field"><label for="vfType">Тип</label><input id="vfType" maxlength="40" placeholder="Квиз"></div>
+        <div class="field"><label for="vfDistrict">Район</label><select id="vfDistrict"></select></div>
+        <div class="field"><label for="vfAddress">Адрес</label><input id="vfAddress" maxlength="120"></div>
+        <div class="field"><label for="vfContact">Контакт</label><input id="vfContact" maxlength="80"></div>
+        <input type="hidden" id="vfLead">
+        <div class="field" style="justify-content:flex-end"><button class="btn btn-primary" type="submit">Добавить партнёра</button></div>
+      </form>
+      <div class="tbl" id="venues"></div></div>
+
+    <div class="card sec"><h2>Заявки и письма о намерениях</h2><div class="tbl" id="leads"></div></div>
+    <div class="card sec"><h2>Визиты по коду</h2><div class="tbl" id="checkins"></div></div>
+    <div class="card sec"><h2>Метрики по дням (для HADI-отчёта)</h2><div class="tbl" id="daily"></div></div>
+  </div>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n||0).toLocaleString("ru-RU");
+const dt=t=>t?new Date(t).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
+const DIST=["Бостандыкский","Алмалинский","Медеуский","Ауэзовский","Алатауский","Жетысуский","Наурызбайский","Турксибский"];
+$("vfDistrict").innerHTML=DIST.map(d=>`<option>${d}</option>`).join("");
+let KEY="";try{KEY=sessionStorage.getItem("plusn_admin")||"";}catch(_){}
+let D=null;
+const ST={pending:["ждём оплату",""],claimed:["оплачено, проверить","warn"],paid:["подтверждено","ok"],rejected:["отклонено",""]};
+async function load(post){
+  const r=post?await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...post,key:KEY})})
+              :await fetch("/api/admin?key="+encodeURIComponent(KEY),{cache:"no-store"});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401||r.status===503){$("err").textContent=j.message||"Ошибка";$("dash").hidden=true;$("loginBox").hidden=false;return;}
+  if(!r.ok){$("note").textContent="";alert(j.message||"Ошибка");return;}
+  try{sessionStorage.setItem("plusn_admin",KEY);}catch(_){}
+  D=j;$("loginBox").hidden=true;$("dash").hidden=false;$("note").textContent=j.note||"";render();
+}
+const panelLink=v=>`${location.origin}/venue.html?v=${encodeURIComponent(v.id)}&k=${encodeURIComponent(v.key)}`;
+function render(){
+  const m=D.metrics,paid=D.pays.filter(p=>p.status==="paid"),last7=D.daily.slice(-7).reduce((s,d)=>s+d.visitors,0);
+  const due=D.venues.reduce((s,v)=>s+v.due,0);
+  const k=[[fmt(m.plans),"планов создано"],[fmt(m.seatsFilled)+" / "+fmt(m.seatsOpen),"мест закрыто через +N"],[m.fillRate==null?"—":m.fillRate+"%","заполняемость мест"],[m.showRate==null?"—":m.showRate+"%","доходимость"],
+    [fmt(last7),"посетителей за 7 дней"],[fmt(m.checkins),"визитов по коду"],[fmt(paid.reduce((s,p)=>s+p.amount,0))+" ₸","выручка (подтверждено)"],[fmt(due)+" ₸","комиссия к получению"],
+    [fmt(D.venues.filter(v=>v.active!==false).length),"партнёров"],[fmt(D.leads.length),"заявок заведений"],[fmt(D.leads.filter(l=>l.intent).length),"писем о намерениях"],[fmt(m.gmv)+" ₸","оборот гостей +N в заведениях"]];
+  $("kpis").innerHTML=k.map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+  const ord={claimed:0,pending:1,paid:2,rejected:3};
+  const pays=[...D.pays].sort((a,b)=>ord[a.status]-ord[b.status]||b.createdAt-a.createdAt);
+  $("pays").innerHTML=pays.length?`<table><tr><th>Дата</th><th>Тип</th><th>За что</th><th>Кто</th><th>Код</th><th class="num">Сумма</th><th>Статус</th><th></th></tr>`+
+    pays.map(p=>`<tr><td>${dt(p.createdAt)}</td><td>${{promo:"промо заведения",commission:"комиссия заведения"}[p.type]||"продвижение плана"}</td><td>${esc(p.actTitle)}</td><td>${esc(p.name)} ${esc(p.contact)}</td><td><b>${esc(p.code)}</b></td><td class="num">${fmt(p.amount)} ₸</td><td><span class="pill ${ST[p.status][1]}">${ST[p.status][0]}</span></td>
+    <td>${p.status==="paid"||p.status==="rejected"?"":`<button class="btn btn-ok btn-sm" data-a="confirm" data-id="${esc(p.id)}" type="button">Подтвердить</button> <button class="btn btn-bad btn-sm" data-a="reject" data-id="${esc(p.id)}" type="button">Отклонить</button>`}</td></tr>`).join("")+`</table>`:`<p class="muted">Пока нет оплат.</p>`;
+  $("venues").innerHTML=D.venues.length?`<table><tr><th>Заведение</th><th>Район</th><th class="num">Визиты</th><th class="num">К оплате</th><th>Промо</th><th>Панель</th><th></th></tr>`+
+    D.venues.map(v=>`<tr style="${v.active===false?"opacity:.5":""}"><td><b>${esc(v.name)}</b><br><span class="muted">${esc(v.type)} · ${esc(v.contact)}</span></td><td>${esc(v.district)}</td><td class="num">${v.guests}</td><td class="num">${fmt(v.due)} ₸</td>
+      <td>${v.promoUntil>Date.now()?`<span class="pill ok">до ${new Date(v.promoUntil).toLocaleDateString("ru-RU")}</span>`:"—"}</td>
+      <td><button class="btn btn-ghost btn-sm" data-copy="${esc(panelLink(v))}" type="button">Скопировать ссылку</button></td>
+      <td><button class="btn btn-ghost btn-sm" data-a="venue_promo" data-id="${esc(v.id)}" data-confirm="Записать оплату продвижения ${fmt(D.config.promoPrice)} ₸ за месяц от «${esc(v.name)}»?" type="button">+ промо 1 мес</button>
+        ${v.due?`<button class="btn btn-ok btn-sm" data-a="venue_settle" data-id="${esc(v.id)}" data-confirm="Отметить комиссию ${fmt(v.due)} ₸ от «${esc(v.name)}» как полученную?" type="button">Комиссия получена</button>`:""}
+        <button class="btn btn-ghost btn-sm" data-a="venue_toggle" data-id="${esc(v.id)}" type="button">${v.active===false?"Включить":"Отключить"}</button></td></tr>`).join("")+`</table>`
+    :`<p class="muted">Партнёров пока нет. Добавьте заведение вручную или из заявки ниже.</p>`;
+  $("leads").innerHTML=D.leads.length?`<table><tr><th>Дата</th><th>Заведение</th><th>Контакт</th><th class="num">Пустых мест/нед</th><th class="num">Чек</th><th>Намерение</th><th>Комментарий</th><th>Статус</th><th></th></tr>`+
+    [...D.leads].sort((a,b)=>b.createdAt-a.createdAt).map(l=>`<tr><td>${dt(l.createdAt)}</td><td><b>${esc(l.name)}</b><br><span class="muted">${esc(l.type)} · ${esc(l.district||"")}</span></td><td>${esc(l.person||"")}<br>${esc(l.contact)}</td>
+      <td class="num">${l.seats||"—"}</td><td class="num">${l.check?fmt(l.check)+" ₸":"—"}</td><td>${l.intent?`<span class="pill ok">письмо о намерениях</span>`:"—"}</td><td class="wrapcell">${esc(l.note)}</td>
+      <td><span class="pill ${l.status==="partner"?"ok":l.status==="contacted"?"warn":""}">${{new:"новая",contacted:"связались",partner:"партнёр",lost:"отказ"}[l.status]||esc(l.status)}</span></td>
+      <td>${l.status==="partner"?"":`<button class="btn btn-primary btn-sm" data-lead="${esc(l.id)}" type="button">В партнёры</button> <button class="btn btn-ghost btn-sm" data-a="lead_status" data-st="contacted" data-id="${esc(l.id)}" type="button">Связались</button> <button class="btn btn-ghost btn-sm" data-a="lead_status" data-st="lost" data-id="${esc(l.id)}" type="button">Отказ</button>`}</td></tr>`).join("")+`</table>`:`<p class="muted">Пока нет заявок.</p>`;
+  const vn=id=>(D.venues.find(v=>v.id===id)||{}).name||"";
+  $("checkins").innerHTML=D.checkins.length?`<table><tr><th>Когда</th><th>Заведение</th><th>Гость</th><th>План</th><th class="num">Чек</th><th class="num">Комиссия</th><th>Статус</th></tr>`+
+    [...D.checkins].sort((a,b)=>b.at-a.at).map(c=>`<tr><td>${dt(c.at)}</td><td>${esc(vn(c.venue))}</td><td>${esc(c.name)}</td><td>${esc(c.actTitle)}</td><td class="num">${fmt(c.bill)} ₸</td><td class="num">${fmt(c.commission)} ₸</td><td><span class="pill ${c.settled?"ok":"warn"}">${c.settled?"получено":"к оплате"}</span></td></tr>`).join("")+`</table>`:`<p class="muted">Пока нет визитов по коду.</p>`;
+  const rows=D.daily.slice(-14).reverse();
+  $("daily").innerHTML=`<table><tr><th>День</th><th class="num">Посетители</th><th class="num">Планы</th><th class="num">В заведениях</th><th class="num">«Иду»</th><th class="num">Собрано</th><th class="num">Пришли</th><th class="num">Не пришли</th><th class="num">Визиты по коду</th><th class="num">Оборот, ₸</th><th class="num">Выручка, ₸</th><th class="num">Заявки</th><th class="num">Письма</th></tr>`+
+    rows.map(d=>`<tr><td>${d.day}</td><td class="num">${d.visitors}</td><td class="num">${d.create}</td><td class="num">${d.create_partner}</td><td class="num">${d.join}</td><td class="num">${d.full}</td><td class="num">${d.came}</td><td class="num">${d.noshow}</td><td class="num">${d.checkin}</td><td class="num">${fmt(d.gmv)}</td><td class="num">${fmt(d.revenue)}</td><td class="num">${d.lead}</td><td class="num">${d.loi}</td></tr>`).join("")+`</table>`;
+  $("updated").textContent="Обновлено: "+new Date().toLocaleTimeString("ru-RU");
+}
+$("loginBtn").onclick=()=>{KEY=$("key").value.trim();$("err").textContent="";load();};
+$("key").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click();});
+$("reloadBtn").onclick=()=>load();
+$("vf").addEventListener("submit",e=>{e.preventDefault();
+  const venue={name:$("vfName").value.trim(),type:$("vfType").value.trim(),district:$("vfDistrict").value,address:$("vfAddress").value.trim(),contact:$("vfContact").value.trim(),leadId:$("vfLead").value};
+  if(!venue.name){$("note").textContent="Укажите название заведения";return;}
+  load({action:"venue_create",venue}).then(()=>{$("vf").reset();$("vfLead").value="";});});
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-copy]");if(c){navigator.clipboard.writeText(c.dataset.copy).then(()=>{c.textContent="Скопировано";},()=>prompt("Ссылка на панель заведения",c.dataset.copy));return;}
+  const l=e.target.closest("[data-lead]");if(l){const x=D.leads.find(z=>z.id===l.dataset.lead);$("vfName").value=x.name;$("vfType").value=x.type;if(x.district)$("vfDistrict").value=x.district;$("vfContact").value=((x.person||"")+" "+x.contact).trim();$("vfLead").value=x.id;$("vfName").scrollIntoView({behavior:"smooth",block:"center"});return;}
+  const b=e.target.closest("button[data-a]");if(!b)return;
+  if(b.dataset.confirm&&!confirm(b.dataset.confirm))return;
+  load({action:b.dataset.a,id:b.dataset.id,status:b.dataset.st,months:1});
+});
+$("csvBtn").onclick=()=>{
+  const keys=["day","visitors","create","create_partner","join","full","came","noshow","leave","checkin","gmv","commission","boost_request","paid","revenue","lead","loi"];
+  const lines=[keys.join(",")].concat(D.daily.map(d=>keys.map(k=>d[k]??0).join(",")));
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));a.download="plusn-metrics.csv";a.click();
+};
+if(KEY)load();
+})();
+</script>
+</body>
+</html>

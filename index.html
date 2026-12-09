@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="+N — найди людей, которых не хватает для квиза, футбола, CS2, караоке и настолок в Алматы.">
+<meta name="theme-color" content="#2D55F5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23FFCB2E'/><text x='32' y='44' font-family='Arial Black,sans-serif' font-size='30' text-anchor='middle' fill='%231A1400'>+N</text></svg>">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="+N">
+<title>+N — найди свой +1 · свободные места в квизах, футболе и караоке Алматы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: single phone-width app column, sticky header, feed of activity cards, bottom sheet for creating. */
+:root{
+  --bg:#EEF1F7; --surface:#FFFFFF; --surface-2:#F5F7FC; --line:#DCE2EE;
+  --ink:#121829; --muted:#5E6782; --accent:#2D55F5; --accent-ink:#FFFFFF;
+  --plus:#FFCB2E; --plus-ink:#1A1400; --ok:#0F8F5A; --ok-bg:#E2F5EC; --warn:#B4541A; --warn-bg:#FCEBDD; --bad:#C2333F;
+  --shadow:0 1px 2px rgba(18,24,41,.06),0 6px 20px rgba(18,24,41,.06);
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C1020; --surface:#151A2D; --surface-2:#1B2138; --line:#2A3150;
+  --ink:#EDF0FA; --muted:#9AA3C2; --accent:#7A93FF; --accent-ink:#0C1020;
+  --plus:#FFD54D; --plus-ink:#1A1400; --ok:#4FD39A; --ok-bg:#12352A; --warn:#F2A06A; --warn-bg:#3A2416; --bad:#FF7A85;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C1020; --surface:#151A2D; --surface-2:#1B2138; --line:#2A3150;
+  --ink:#EDF0FA; --muted:#9AA3C2; --accent:#7A93FF; --accent-ink:#0C1020;
+  --plus:#FFD54D; --plus-ink:#1A1400; --ok:#4FD39A; --ok-bg:#12352A; --warn:#F2A06A; --warn-bg:#3A2416; --bad:#FF7A85;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px 10px}
+.logo{font-family:var(--f-display);font-weight:800;font-size:26px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logo .n{background:var(--plus);color:var(--plus-ink);border-radius:10px;padding:0 8px;line-height:1.35}
+.loc{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.me-ava{width:32px;height:32px;border-radius:50%;object-fit:cover;background:var(--surface-2);border:2px solid var(--surface)}
+
+.banner{border-radius:12px;padding:10px 14px;font-size:13px;background:var(--warn-bg);color:var(--warn)}
+.hero{display:flex;flex-direction:column;gap:12px}
+.hero h1{font-family:var(--f-display);font-weight:700;font-size:clamp(24px,6.4vw,32px);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.015em}
+.hero h1 mark{background:var(--plus);color:var(--plus-ink);border-radius:8px;padding:0 6px}
+.hero p{margin:0;color:var(--muted);max-width:46ch}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-plus{background:var(--plus);color:var(--plus-ink)}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn-sm{padding:8px 12px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+.tabs{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.tabs button{flex:1;border:0;background:transparent;border-radius:9px;padding:9px;font-weight:700;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+
+.filters{display:flex;flex-direction:column;gap:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.free{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.free b{display:block}
+.free small{color:var(--muted)}
+.switch{position:relative;width:46px;height:28px;flex:none;border-radius:999px;border:0;background:var(--line)}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--surface);transition:transform .18s}
+.switch[aria-checked="true"]{background:var(--ok)}
+.switch[aria-checked="true"]::after{transform:translateX(18px)}
+
+.section-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.section-h h2{font-family:var(--f-display);font-weight:700;font-size:17px;margin:0}
+.section-h span{font-size:13px;color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:12px}
+
+.card{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:12px}
+.card-top{display:flex;gap:12px;align-items:flex-start}
+.cat-ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;font-size:22px}
+.card-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.meta{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px}
+.card h3{margin:0;font-size:16.5px;line-height:1.3;overflow-wrap:anywhere}
+.need{flex:none;font-family:var(--f-display);font-weight:800;font-size:18px;background:var(--plus);color:var(--plus-ink);border-radius:10px;padding:2px 9px;line-height:1.5}
+.need.full{background:var(--ok-bg);color:var(--ok);font-size:12px;font-family:var(--f-body);padding:5px 9px}
+.when{font-weight:700;font-variant-numeric:tabular-nums}
+.when.soon{color:var(--ok)}
+.seats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dots{display:flex;gap:5px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.dot.joined{background:var(--accent)}
+.dot.open{background:transparent;border:2px dashed var(--muted)}
+.seats small{color:var(--muted);font-size:12.5px}
+.note{font-size:13.5px;color:var(--ink);background:var(--surface-2);border-radius:10px;padding:8px 10px;overflow-wrap:anywhere}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.person{display:flex;align-items:center;gap:8px;min-width:0}
+.person img{width:28px;height:28px;border-radius:50%;flex:none;background:var(--surface-2)}
+.person .nm{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rel{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--ok-bg);color:var(--ok);white-space:nowrap}
+.rel.new{background:var(--surface-2);color:var(--muted)}
+.rel.low{background:var(--warn-bg);color:var(--warn)}
+.badge{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.contact{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ok-bg);color:var(--ok);border-radius:12px;padding:10px 12px;font-size:13.5px;flex-wrap:wrap}
+.contact code{font-family:inherit;font-weight:800;user-select:all}
+.going{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.going-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mark{display:flex;gap:6px}
+.mark button[aria-pressed="true"].yes{background:var(--ok);color:#fff;border-color:var(--ok)}
+.mark button[aria-pressed="true"].no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.link{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;padding:4px}
+.link.danger{color:var(--bad)}
+
+.empty{background:var(--surface);border:1.5px dashed var(--line);border-radius:18px;padding:26px 18px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.empty b{font-family:var(--f-display);font-size:16px}
+.empty p{margin:0;color:var(--muted);font-size:14px;max-width:38ch}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#pStats{grid-template-columns:repeat(3,1fr)}
+.stat{background:var(--surface);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.stat b{font-family:var(--f-display);font-size:22px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted);line-height:1.25}
+.foot-note{font-size:12.5px;color:var(--muted);text-align:center}
+
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(8,10,20,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surface);width:100%;max-width:560px;max-height:92%;overflow-y:auto;border-radius:22px 22px 0 0;
+  padding:20px max(18px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sheet-h h2{font-family:var(--f-display);font-size:20px;margin:0}
+.sheet-h small{color:var(--muted)}
+.x{border:0;background:var(--surface-2);width:34px;height:34px;border-radius:50%;font-size:18px;line-height:1}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.field .lbl{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.field input,.field select,.field textarea{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;min-width:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:9px 6px;font-weight:700;min-width:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg.plus button[aria-pressed="true"]{background:var(--plus);color:var(--plus-ink);border-color:var(--plus)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cats button{border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:700}
+.cats button span{font-size:20px}
+.cats button[aria-pressed="true"]{border-color:var(--accent);background:var(--surface);box-shadow:inset 0 0 0 1px var(--accent)}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);font-size:18px;font-weight:700}
+.stepper output{font-family:var(--f-display);font-weight:700;font-size:18px;min-width:24px;text-align:center}
+.err{color:var(--bad);font-size:13px;min-height:1em}
+
+.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:30;box-shadow:var(--shadow);max-width:calc(100% - 32px)}
+@media (max-width:380px){.cats{grid-template-columns:repeat(4,1fr)}.stats b{font-size:19px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.me-btn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px 4px 4px;font-size:13px;font-weight:700;max-width:170px}
+.me-btn img{width:28px;height:28px;border-radius:50%;flex:none}
+.me-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-right{display:flex;align-items:center;gap:8px}
+.install{border:0;background:var(--plus);color:var(--plus-ink);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800}
+.chip-select{display:inline-flex;align-items:center;padding:0 6px}
+.chip-select select{border:0;background:transparent;font-weight:600;font-size:13px;padding:7px 4px;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.card.boosted{box-shadow:0 0 0 2px var(--plus),var(--shadow)}
+.card.hl{box-shadow:0 0 0 3px var(--accent),var(--shadow)}
+.top-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;background:var(--plus);color:var(--plus-ink);border-radius:6px;padding:2px 7px}
+.share-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:-4px}
+.share-row .link{text-decoration:none;color:var(--accent);font-weight:700;padding:2px 0}
+.boost-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface-2);border-radius:12px;padding:10px 12px}
+.boost-row small{color:var(--muted);font-size:12.5px}
+.venues{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:12px}
+.venues h2{font-family:var(--f-display);font-size:18px;margin:0}
+.venues p{margin:0;color:var(--muted)}
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.offer div{background:var(--surface-2);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.offer b{font-family:var(--f-display);font-size:17px}
+.offer span{font-size:12.5px;color:var(--muted);line-height:1.3}
+@media (max-width:480px){.offer{grid-template-columns:1fr}}
+.pay-what{margin:0;color:var(--muted)}
+.pay-sum{display:flex;justify-content:space-between;align-items:baseline;background:var(--surface-2);border-radius:12px;padding:12px 14px}
+.pay-sum b{font-family:var(--f-display);font-size:24px}
+.pay-steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+.pay-steps code{font-family:inherit;font-weight:800;user-select:all;background:var(--surface-2);padding:1px 6px;border-radius:6px}
+.pay-warn{margin:0;background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:14px}
+.pay-status{font-size:13px;font-weight:700;color:var(--muted)}
+.hint{font-size:13px;color:var(--muted);margin:0}
+.partner{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;letter-spacing:.03em;background:var(--ok-bg);color:var(--ok);border-radius:6px;padding:2px 7px}
+.code-box{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface-2);border:1.5px dashed var(--accent);border-radius:12px;padding:10px 12px}
+.code-box b{font-family:var(--f-display);font-size:24px;letter-spacing:.18em;color:var(--accent)}
+.code-box span{font-size:12.5px;color:var(--muted);max-width:32ch}
+.checked{font-size:11.5px;font-weight:800;color:var(--ok)}
+.stats-link{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}
+.stats-link span{color:var(--accent)}
+.venues .links{display:flex;gap:10px;flex-wrap:wrap}
+a.btn{text-decoration:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="logo">+<span class="n">N</span></div>
+    <div class="top-right"><button class="install" id="installBtn" type="button" hidden>Установить</button><button class="me-btn" id="meBtn" type="button" aria-label="Профиль"><img id="meAva" alt=""><span id="meLbl">Профиль</span></button></div>
+  </header>
+
+  <div class="banner" id="modeBanner" hidden></div>
+
+  <section class="hero">
+    <h1>Не хватает людей? Найди свой <mark>+N</mark></h1>
+    <p>Для тех, у кого уже есть план, но не хватает компании. Квиз, футбол, CS2, караоке и настолки рядом — сегодня и прямо сейчас.</p>
+    <div class="cta-row">
+      <button class="btn btn-primary" id="findBtn" type="button">Найти активность</button>
+      <button class="btn btn-plus" id="createBtn" type="button">+ Создать активность</button>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tabFeed" aria-selected="true" type="button">Рядом</button>
+    <button role="tab" id="tabMine" aria-selected="false" type="button">Мои планы</button>
+  </div>
+
+  <section id="feedView" class="filters">
+    <div class="free">
+      <div><b>Я свободен сейчас</b><small>Покажем планы на ближайшие 4 часа</small></div>
+      <button class="switch" id="freeSw" role="switch" aria-checked="false" aria-label="Я свободен сейчас" type="button"></button>
+    </div>
+    <div class="chips" id="dayChips"></div>
+    <div class="chips" id="catChips"></div>
+  </section>
+
+  <section>
+    <div class="section-h"><h2 id="listTitle">Кому сейчас не хватает людей</h2><span id="listCount"></span></div>
+  </section>
+  <div class="list" id="list"></div>
+
+  <section class="stats" aria-label="Статистика пилота">
+    <div class="stat"><b id="stActs">0</b><span>активностей создано</span></div>
+    <div class="stat"><b id="stSeats">0</b><span>мест закрыто через +N</span></div>
+    <div class="stat"><b id="stFill">—</b><span>свободных мест заполнено</span></div>
+  </section>
+  <a class="stats-link" href="/stats.html">Открытая статистика пилота <span>→</span></a>
+
+  <section class="venues" id="venues">
+    <h2>Для заведений</h2>
+    <p>Квиз-бары, мини-поля, караоке, антикафе и компьютерные клубы: мы приводим людей, которых не хватает командам, и закрываем пустые места на ваших играх. Каждого гостя подтверждаем кодом на входе.</p>
+    <div class="offer">
+      <div><b>7 дней</b><span>бесплатный пилот с отчётом, сколько гостей мы привели</span></div>
+      <div><b>5%</b><span>с чека только тех гостей, кто пришёл через +N и отметился по коду</span></div>
+      <div><b>10 000 ₸</b><span>в месяц — по желанию: ваши игры первыми в ленте</span></div>
+    </div>
+    <div class="links"><button class="btn btn-primary" id="venueBtn" type="button">Подключить заведение</button><a class="btn btn-ghost" href="/venues.html">Подробнее и калькулятор</a></div>
+  </section>
+  <p class="foot-note">+N · Алматы · KBTU · v3 · <a href="/stats.html" style="color:inherit">статистика</a> · <a href="/venues.html" style="color:inherit">заведениям</a></p>
+</div>
+
+<div class="scrim" id="scrim" hidden>
+  <form class="sheet" id="form" novalidate>
+    <div class="sheet-h">
+      <div><h2>Новая активность</h2><small>Займёт 30 секунд</small></div>
+      <button class="x" type="button" id="closeSheet" aria-label="Закрыть">×</button>
+    </div>
+    <div class="field"><span class="lbl">Категория</span><div class="cats" id="fCats"></div></div>
+    <div class="field"><label for="fTitle">Что делаем</label><input id="fTitle" maxlength="70" placeholder="Например: Квиз «Мозгобойня», команда на 6"></div>
+    <div class="row2">
+      <div class="field"><label for="fDay">Когда</label><select id="fDay"><option value="0">Сегодня</option><option value="1">Завтра</option><option value="2">Послезавтра</option></select></div>
+      <div class="field"><label for="fTime">Во сколько</label><input id="fTime" type="time"></div>
+    </div>
+    <div class="field" id="fVenueWrap" hidden><label for="fVenue">Заведение</label><select id="fVenue"></select><small class="hint" id="fVenueHint">В заведениях-партнёрах гости отмечаются по коду — надёжность растёт быстрее</small></div>
+    <div class="field" id="fPlaceWrap"><label for="fPlace">Где</label><input id="fPlace" maxlength="80" placeholder="Заведение или площадка"></div>
+    <div class="field" id="fDistrictWrap"><label for="fDistrict">Район</label><select id="fDistrict"></select></div>
+    <div class="row2">
+      <div class="field"><span class="lbl">Вас уже</span>
+        <div class="stepper"><button type="button" id="haveMinus" aria-label="Меньше">−</button><output id="haveOut">3</output><button type="button" id="havePlus" aria-label="Больше">+</button></div>
+      </div>
+      <div class="field"><span class="lbl">Сколько не хватает</span><div class="seg plus" id="fNeed"></div></div>
+    </div>
+    <div class="field"><label for="fContact">Как с тобой связаться</label><input id="fContact" maxlength="60" placeholder="@telegram или WhatsApp"><small style="color:var(--muted);font-size:12px">Увидят только те, кто нажал «Иду»</small></div>
+    <div class="field"><label for="fNote">Комментарий (необязательно)</label><textarea id="fNote" rows="2" maxlength="160" placeholder="Уровень игры, кто нужен, сколько стоит вход"></textarea></div>
+    <div class="err" id="fErr"></div>
+    <button class="btn btn-primary" type="submit" id="fSubmit">Опубликовать</button>
+  </form>
+</div>
+
+
+<div class="scrim" id="profileScrim" hidden>
+  <form class="sheet" id="profileForm" novalidate>
+    <div class="sheet-h"><div><h2>Профиль</h2><small>Так тебя видят организаторы</small></div><button class="x" type="button" id="closeProfile" aria-label="Закрыть">×</button></div>
+    <div class="stats" id="pStats"></div>
+    <p class="hint" id="pHint"></p>
+    <div class="field"><label for="pName">Имя</label><input id="pName" maxlength="30"></div>
+    <div class="field"><label for="pContact">Telegram</label><input id="pContact" maxlength="40" placeholder="@username"></div>
+    <button class="btn btn-primary" type="submit">Сохранить</button>
+  </form>
+</div>
+
+<div class="scrim" id="boostScrim" hidden>
+  <div class="sheet">
+    <div class="sheet-h"><div><h2>Поднять в топ</h2><small>Оплата через Kaspi</small></div><button class="x" type="button" id="closeBoost" aria-label="Закрыть">×</button></div>
+    <div id="boostBody" style="display:flex;flex-direction:column;gap:12px"></div>
+    <button class="btn btn-plus" type="button" id="boostPaid">Я оплатил</button>
+  </div>
+</div>
+
+<div class="scrim" id="venueScrim" hidden>
+  <form class="sheet" id="venueForm" novalidate>
+    <div class="sheet-h"><div><h2>Подключить заведение</h2><small>Свяжемся в течение дня</small></div><button class="x" type="button" id="closeVenue" aria-label="Закрыть">×</button></div>
+    <div class="field"><label for="vName">Название заведения</label><input id="vName" maxlength="80" placeholder="Например: квиз-бар на Абая"></div>
+    <div class="field"><label for="vType">Тип</label><select id="vType"><option>Квиз</option><option>Футбольное поле</option><option>Караоке</option><option>Антикафе / настолки</option><option>Компьютерный клуб</option><option>Падел / теннис</option><option>Другое</option></select></div>
+    <div class="field"><label for="vContact">Контакт для связи</label><input id="vContact" maxlength="80" placeholder="Телефон или @telegram"></div>
+    <div class="field"><label for="vNote">Комментарий (необязательно)</label><textarea id="vNote" rows="2" maxlength="300" placeholder="Когда проходят игры, сколько мест обычно пустует"></textarea></div>
+    <label class="hint" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="vIntent" style="margin-top:3px"> Готовы пройти бесплатный 7-дневный пилот и платить 5% с чека гостей +N, если результат устроит</label>
+    <div class="err" id="vErr"></div>
+    <button class="btn btn-primary" type="submit">Отправить заявку</button>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<div class="scrim" id="nameScrim" hidden>
+  <form class="sheet" id="nameForm" novalidate>
+    <div class="sheet-h">
+      <div><h2>Как тебя зовут?</h2><small>Имя увидят организаторы и участники</small></div>
+      <button class="x" type="button" id="closeName" aria-label="Закрыть">×</button>
+    </div>
+    <div class="field"><label for="nName">Имя</label><input id="nName" maxlength="30" placeholder="Например: Дамир" autocomplete="given-name"></div>
+    <div class="field"><label for="nContact">Telegram (необязательно)</label><input id="nContact" maxlength="40" placeholder="@username"></div>
+    <div class="err" id="nErr"></div>
+    <button class="btn btn-primary" type="submit">Продолжить</button>
+  </form>
+</div>
+<script>
+(function(){
+const CATS=[
+  {id:"quiz",n:"Квиз",e:"🧠"},{id:"football",n:"Футбол",e:"⚽"},{id:"cs2",n:"CS2",e:"🎮"},{id:"karaoke",n:"Караоке",e:"🎤"},
+  {id:"board",n:"Настолки",e:"🎲"},{id:"padel",n:"Падел",e:"🎾"},{id:"volley",n:"Волейбол",e:"🏐"},{id:"other",n:"Другое",e:"✨"}];
+const catOf=id=>CATS.find(c=>c.id===id)||CATS[CATS.length-1];
+const DISTRICTS=["Бостандыкский","Алмалинский","Медеуский","Ауэзовский","Алатауский","Жетысуский","Наурызбайский","Турксибский"];
+const H=3600e3;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(_){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}}};
+const fmt=n=>Number(n||0).toLocaleString("ru-RU");
+
+let me=LS.get("plusn_uid",null);
+if(!me){me="u"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);LS.set("plusn_uid",me);}
+const S={mode:"loading",me,profile:LS.get("plusn_profile",null),acts:[],joins:[],myPays:[],config:{boostPrice:500,kaspiPhone:"",kaspiName:""},
+  venues:[],view:"feed",day:"all",cat:"all",dist:"all",free:false,partner:false,confirmDel:null,busy:false,boostAct:null,highlight:null};
+
+/* ---------- API ---------- */
+async function apiGet(){
+  const r=await fetch("/api/data?uid="+encodeURIComponent(S.me),{cache:"no-store"});
+  if(!r.ok) throw Object.assign(new Error("http"),{status:r.status});
+  return r.json();
+}
+async function apiPost(body){
+  const r=await fetch("/api/data",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...body,uid:S.me})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok) throw Object.assign(new Error(j.error||"http"),{status:r.status,msg:j.message});
+  return j;
+}
+function applyData(d){S.acts=d.acts||[];S.joins=d.joins||[];if(d.venues)S.venues=d.venues;if(d.myPays)S.myPays=d.myPays;if(d.config)S.config=d.config;}
+function saveLocal(){if(S.mode==="local")LS.set("plusn_local",{acts:S.acts,joins:S.joins});}
+
+function localAction(b){
+  const now=Date.now();
+  if(b.action==="create"){S.acts.push({id:"l"+now.toString(36),...b.act,createdBy:S.me,createdByName:b.name,createdAt:now});}
+  if(b.action==="delete"){S.acts=S.acts.filter(a=>a.id!==b.id);S.joins=S.joins.filter(j=>j.act!==b.id);}
+  if(b.action==="join"){S.joins.push({id:b.id+"__"+S.me,act:b.id,uid:S.me,name:b.name,contact:b.contact||"",at:now,came:null});}
+  if(b.action==="leave"){S.joins=S.joins.filter(j=>!(j.act===b.id&&j.uid===S.me));}
+  if(b.action==="mark"){const j=S.joins.find(x=>x.id===b.id);if(j)j.came=b.came;}
+  if(["boost","boost_paid","venue_lead"].includes(b.action)) throw Object.assign(new Error("local"),{msg:"Нужна связь с сервером. Попробуй позже."});
+  saveLocal();
+}
+async function act(body,okMsg){
+  if(S.busy)return false;S.busy=true;
+  try{
+    if(S.mode==="local") localAction(body);
+    else{const d=await apiPost(body);if(d.acts)applyData(d);}
+    render();if(okMsg)toast(okMsg);return true;
+  }catch(e){
+    toast(e.msg||(e.status===409?"Компания уже собралась":"Не получилось сохранить. Проверь интернет и попробуй ещё раз."));
+    refresh();return false;
+  }finally{S.busy=false;}
+}
+const anySheetOpen=()=>[...document.querySelectorAll(".scrim")].some(x=>!x.hidden);
+async function refresh(){
+  if(S.mode!=="live")return;
+  try{applyData(await apiGet());if(!anySheetOpen())render();}catch(_){}
+}
+
+/* ---------- profile ---------- */
+let nameResolve=null;
+function ensureProfile(){
+  if(S.profile&&S.profile.name) return Promise.resolve(S.profile);
+  $("nErr").textContent="";$("nameScrim").hidden=false;setTimeout(()=>$("nName").focus(),50);
+  return new Promise(r=>nameResolve=r);
+}
+$("nameForm").addEventListener("submit",e=>{
+  e.preventDefault();const name=$("nName").value.trim();
+  if(!name){$("nErr").textContent="Напиши имя, чтобы другие понимали, кто идёт.";return;}
+  S.profile={name,contact:$("nContact").value.trim()};LS.set("plusn_profile",S.profile);
+  $("nameScrim").hidden=true;if(nameResolve){nameResolve(S.profile);nameResolve=null;}renderMe();
+});
+$("closeName").onclick=()=>{$("nameScrim").hidden=true;if(nameResolve){nameResolve(null);nameResolve=null;}};
+function renderMe(){
+  const n=S.profile&&S.profile.name;
+  $("meAva").src=avatarFor(n||"?");$("meLbl").textContent=n?n:"Профиль";
+}
+
+/* ---------- people ---------- */
+const avaCache={};
+function avatarFor(name){
+  if(avaCache[name])return avaCache[name];
+  const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d");
+  let h=0;for(const ch of name)h=(h*31+ch.charCodeAt(0))%360;
+  x.fillStyle=name==="?"?"#9AA3C2":`hsl(${h} 55% 52%)`;x.fillRect(0,0,64,64);x.fillStyle="#fff";x.font="700 30px Manrope, sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText((name[0]||"?").toUpperCase(),32,35);
+  return avaCache[name]=c.toDataURL();
+}
+function relStats(uid){
+  const done=S.joins.filter(j=>j.uid===uid&&(j.came===true||j.came===false));
+  const came=done.filter(j=>j.came).length;
+  return {done:done.length,came,pct:done.length?Math.round(100*came/done.length):null};
+}
+function reliability(uid){
+  const r=relStats(uid);
+  if(r.pct===null) return {cls:"new",txt:"новичок"};
+  return {cls:r.pct>=80?"":"low",txt:`${r.pct}% приходит · ${r.done}`};
+}
+
+/* ---------- time ---------- */
+function dayStart(off=0){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+off);return d.getTime();}
+function whenTxt(t){
+  const now=Date.now(),hm=new Date(t).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+  const day=t<dayStart(0)?new Date(t).toLocaleDateString("ru-RU",{day:"numeric",month:"short"}):t<dayStart(1)?"Сегодня":t<dayStart(2)?"Завтра":new Date(t).toLocaleDateString("ru-RU",{day:"numeric",month:"short"});
+  const d=t-now;let rel="";
+  if(d<=0&&d>-2*H) rel="уже идёт"; else if(d>0&&d<H) rel=`через ${Math.max(1,Math.round(d/60e3))} мин`; else if(d>0&&d<12*H) rel=`через ${Math.round(d/H)} ч`;
+  return {main:`${day}, ${hm}`,rel,soon:d>-2*H&&d<2*H};
+}
+
+/* ---------- derived ---------- */
+const joinsOf=a=>S.joins.filter(j=>j.act===a.id);
+const myJoin=a=>S.joins.find(j=>j.act===a.id&&j.uid===S.me);
+const left=a=>Math.max(0,(a.need||0)-joinsOf(a).length);
+const payOf=a=>S.myPays.find(p=>p.act===a.id&&p.status!=="rejected");
+function visibleFeed(){
+  const now=Date.now();
+  return S.acts.filter(a=>{
+    if(a.startsAt<now-H) return false;
+    if(S.free&&!(a.startsAt<now+4*H)) return false;
+    if(S.day==="today"&&!(a.startsAt<dayStart(1))) return false;
+    if(S.day==="tomorrow"&&!(a.startsAt>=dayStart(1)&&a.startsAt<dayStart(2))) return false;
+    if(S.cat!=="all"&&a.cat!==S.cat) return false;
+    if(S.dist!=="all"&&a.district!==S.dist) return false;
+    if(S.partner&&!a.venueId) return false;
+    return true;
+  }).sort((x,y)=>(left(x)===0)-(left(y)===0)||(!!y.boosted-!!x.boosted)||x.startsAt-y.startsAt);
+}
+function plural(n,a,b,c){const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<10||h>=20)?b:c;}
+
+/* ---------- render ---------- */
+function render(){
+  renderChips();
+  $("stActs").textContent=S.acts.length;
+  $("stSeats").textContent=S.joins.filter(j=>S.acts.some(a=>a.id===j.act)).length;
+  {const need=S.acts.reduce((s,a)=>s+(a.need||0),0),filled=S.acts.reduce((s,a)=>s+Math.min(a.need||0,joinsOf(a).length),0);$("stFill").textContent=need?Math.round(100*filled/need)+"%":"—";}
+  $("feedView").hidden=S.view!=="feed";
+  $("tabFeed").setAttribute("aria-selected",S.view==="feed");$("tabMine").setAttribute("aria-selected",S.view==="mine");
+  if(S.mode==="loading"){$("list").innerHTML=`<div class="empty"><b>Загружаем планы рядом…</b></div>`;return;}
+  let items,title;
+  if(S.view==="feed"){items=visibleFeed();title=S.free?"Начинается в ближайшие часы":"Кому сейчас не хватает людей";}
+  else{items=S.acts.filter(a=>a.createdBy===S.me||myJoin(a)).sort((x,y)=>y.startsAt-x.startsAt);title="Мои планы";}
+  $("listTitle").textContent=title;
+  $("listCount").textContent=items.length?`${items.length} ${plural(items.length,"план","плана","планов")}`:"";
+  $("list").innerHTML=items.length?items.map(cardHtml).join(""):emptyHtml();
+}
+function emptyHtml(){
+  if(S.view==="mine") return `<div class="empty"><b>Пока пусто</b><p>Здесь появятся планы, которые ты создал, и те, к которым присоединился.</p><button class="btn btn-plus btn-sm" data-act="create" type="button">+ Создать активность</button></div>`;
+  if(S.acts.length) return `<div class="empty"><b>По этим фильтрам планов нет</b><p>Сними фильтры или создай свой план — кто-то рядом тоже свободен.</p><button class="btn btn-ghost btn-sm" data-act="reset" type="button">Сбросить фильтры</button></div>`;
+  return `<div class="empty"><b>Здесь появятся планы рядом</b><p>Пока никто не создал активность. Создай первую: что, где, когда и скольких не хватает.</p>
+    <button class="btn btn-plus btn-sm" data-act="create" type="button">+ Создать первую активность</button></div>`;
+}
+function personHtml(uid,name,extra=""){
+  const nm=uid===S.me?"Ты":(name||"Участник");const r=String(uid).startsWith("venue:")?{cls:"",txt:"заведение"}:reliability(uid);
+  return `<div class="person"><img src="${avatarFor(name||"?")}" alt=""><span class="nm">${esc(nm)}</span><span class="rel ${r.cls}">${esc(r.txt)}</span>${extra}</div>`;
+}
+function boostBtn(a){
+  const p=payOf(a),price=fmt(S.config.boostPrice);
+  if(a.boosted) return `<span class="top-badge">В топе ленты</span>`;
+  if(!p) return `<button class="btn btn-plus btn-sm" data-act="boost" data-id="${esc(a.id)}" type="button">Поднять в топ · ${price} ₸</button>`;
+  if(p.status==="pending") return `<button class="btn btn-ghost btn-sm" data-act="boost" data-id="${esc(a.id)}" type="button">Оплатить продвижение</button>`;
+  return `<span class="badge">Оплата проверяется</span>`;
+}
+function cardHtml(a){
+  const c=catOf(a.cat),w=whenTxt(a.startsAt),js=joinsOf(a),l=left(a),mine=a.createdBy===S.me,mj=myJoin(a),past=a.startsAt<Date.now();
+  const dots=[];for(let i=0;i<a.have;i++)dots.push(`<span class="dot" title="Уже в компании"></span>`);
+  for(let i=0;i<Math.min(js.length,a.need);i++)dots.push(`<span class="dot joined" title="Присоединился через +N"></span>`);
+  for(let i=0;i<l;i++)dots.push(`<span class="dot open" title="Свободное место"></span>`);
+  let action;
+  if(mine) action=`<span class="badge">твой план</span>`;
+  else if(mj) action=`<button class="btn btn-ghost btn-sm" data-act="leave" data-id="${esc(a.id)}" type="button">Не смогу</button>`;
+  else if(past) action=`<span class="badge">завершено</span>`;
+  else if(l===0) action=`<span class="badge">компания собрана</span>`;
+  else action=`<button class="btn btn-primary btn-sm" data-act="join" data-id="${esc(a.id)}" type="button">Иду</button>`;
+  const codeBox=(mj&&a.venueId&&mj.code)?(mj.checkedIn?`<div class="contact"><span>Ты отмечен в заведении. Хорошей игры!</span></div>`:`<div class="code-box"><span>Код гостя — назови его на входе или кассе, чтобы заведение отметило визит</span><b>${esc(mj.code)}</b></div>`):"";
+  const contact=(mj&&!mine&&a.contact)?`<div class="contact"><span>Ты в компании. Напиши организатору: <code>${esc(a.contact)}</code></span><button class="btn btn-ghost btn-sm" data-act="copy" data-v="${esc(a.contact)}" type="button">Скопировать</button></div>`:"";
+  const link=location.origin+location.pathname+"#p-"+a.id;
+  const shareTxt=`${c.n}: ${a.title}. ${w.main}, ${a.place}. Не хватает +${l} — присоединяйся в +N`;
+  const share=(!past&&l>0)?`<div class="share-row"><button class="link" data-act="share" data-id="${esc(a.id)}" type="button">Поделиться</button><a class="link" href="https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(shareTxt)}" target="_blank" rel="noopener">Отправить в Telegram</a></div>`:"";
+  let going="";
+  if(mine){
+    const rows=js.map(j=>{
+      const mark=past?`<div class="mark"><button class="btn btn-ghost btn-sm yes" aria-pressed="${j.came===true}" data-act="came" data-j="${esc(j.id)}" data-v="1" type="button">Пришёл</button><button class="btn btn-ghost btn-sm no" aria-pressed="${j.came===false}" data-act="came" data-j="${esc(j.id)}" data-v="0" type="button">Не пришёл</button></div>`:"";
+      const tg=(j.contact?`<span class="meta">${esc(j.contact)}</span>`:"")+(j.checkedIn?`<span class="checked">✓ в заведении</span>`:"");
+      return `<div class="going-row">${personHtml(j.uid,j.name,tg)}${mark}</div>`;}).join("");
+    const del=S.confirmDel===a.id
+      ?`<span style="font-size:13px">Удалить план?</span> <button class="link danger" data-act="del" data-id="${esc(a.id)}" type="button">Да, удалить</button> <button class="link" data-act="undel" type="button">Отмена</button>`
+      :`<button class="link danger" data-act="askdel" data-id="${esc(a.id)}" type="button">Удалить план</button>`;
+    const boost=(!past&&l>0&&S.mode==="live")?`<div class="boost-row">${boostBtn(a)}<small>Покажем план первым в ленте до начала встречи</small></div>`:"";
+    going=`<div class="going">${boost}<span class="meta" style="font-weight:700">${js.length?`Присоединились (${js.length})${past?" — отметь, кто пришёл. Это формирует рейтинг надёжности.":""}`:"Пока никто не присоединился. Поделись планом — так места закрываются быстрее."}</span>${rows}<div>${del}</div></div>`;
+  }
+  return `<article class="card${a.boosted?" boosted":""}${S.highlight===a.id?" hl":""}" id="p-${esc(a.id)}">
+    <div class="card-top">
+      <div class="cat-ico" aria-hidden="true">${c.e}</div>
+      <div class="card-main">
+        <div class="meta"><span>${esc(c.n)}</span>${a.venueId?`<span class="partner" title="Заведение-партнёр: гостей отмечают по коду">✓ Партнёр +N</span>`:""}${a.boosted?`<span class="top-badge">Топ</span>`:""}</div>
+        <h3>${esc(a.title)}</h3>
+        <div class="meta"><span class="when ${w.soon?"soon":""}">${esc(w.main)}${w.rel?` · ${esc(w.rel)}`:""}</span></div>
+        <div class="meta"><span>📍 ${esc(a.place)}</span><span>${esc(a.district)}</span></div>
+      </div>
+      ${l>0&&!past?`<div class="need" title="Не хватает">+${l}</div>`:(l===0?`<div class="need full">Собрались</div>`:"")}
+    </div>
+    <div class="seats"><div class="dots" aria-hidden="true">${dots.join("")}</div><small>${a.have+Math.min(js.length,a.need)} из ${a.have+a.need} в компании</small></div>
+    ${a.note?`<div class="note">${esc(a.note)}</div>`:""}
+    ${contact}
+    ${codeBox}
+    <div class="card-foot">${personHtml(a.createdBy,a.createdByName,`<span class="meta">организатор</span>`)}${action}</div>
+    ${share}
+    ${going}
+  </article>`;
+}
+function renderChips(){
+  const days=[["all","Все дни"],["today","Сегодня"],["tomorrow","Завтра"]];
+  $("dayChips").innerHTML=days.map(([v,n])=>`<button class="chip" aria-pressed="${S.day===v}" data-day="${v}" type="button">${n}</button>`).join("")+
+    (S.venues.length?`<button class="chip" aria-pressed="${S.partner}" data-act="partner" type="button">✓ Партнёры +N</button>`:"")+`<label class="chip chip-select"><span class="sr">Район</span><select id="distSel" aria-label="Район">${["all",...DISTRICTS].map(d=>`<option value="${d}"${S.dist===d?" selected":""}>${d==="all"?"Все районы":d}</option>`).join("")}</select></label>`;
+  $("distSel").onchange=e=>{S.dist=e.target.value;render();};
+  $("catChips").innerHTML=`<button class="chip" aria-pressed="${S.cat==="all"}" data-cat="all" type="button">Все</button>`+
+    CATS.map(c=>`<button class="chip" aria-pressed="${S.cat===c.id}" data-cat="${c.id}" type="button">${c.e} ${c.n}</button>`).join("");
+  $("freeSw").setAttribute("aria-checked",S.free);
+}
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2800);}
+
+/* ---------- actions ---------- */
+async function join(id){
+  const a=S.acts.find(x=>x.id===id);if(!a)return;
+  if(left(a)===0){toast("Компания уже собралась");return;}
+  const p=await ensureProfile();if(!p)return;
+  await act({action:"join",id,name:p.name,contact:p.contact||""},"Ты в компании! Контакт организатора открыт");
+}
+const leave=id=>act({action:"leave",id},"Место снова свободно");
+function came(jid,v){const j=S.joins.find(x=>x.id===jid);if(!j)return;act({action:"mark",id:jid,came:j.came===v?null:v});}
+function del(id){S.confirmDel=null;act({action:"delete",id},"План удалён");}
+async function share(id){
+  const a=S.acts.find(x=>x.id===id);if(!a)return;
+  const link=location.origin+location.pathname+"#p-"+a.id;
+  const text=`${catOf(a.cat).n}: ${a.title}. Не хватает +${left(a)} — присоединяйся в +N`;
+  try{if(navigator.share){await navigator.share({title:"+N",text,url:link});return;}}catch(_){return;}
+  try{await navigator.clipboard.writeText(link);toast("Ссылка скопирована");}catch(_){toast(link);}
+}
+
+/* ---------- boost (оплата Kaspi) ---------- */
+async function openBoost(id){
+  const a=S.acts.find(x=>x.id===id);if(!a)return;
+  if(!payOf(a)){
+    const ok=await act({action:"boost",id,name:(S.profile&&S.profile.name)||""});
+    if(!ok)return;
+  }
+  S.boostAct=id;renderBoost();$("boostScrim").hidden=false;
+}
+function renderBoost(){
+  const a=S.acts.find(x=>x.id===S.boostAct),p=a&&payOf(a),cfg=S.config;
+  if(!a||!p){$("boostScrim").hidden=true;return;}
+  const has=!!cfg.kaspiPhone;
+  $("boostBody").innerHTML=`
+    <p class="pay-what">План «${esc(a.title)}» будет первым в ленте до начала встречи и получит отметку «Топ».</p>
+    <div class="pay-sum"><span>К оплате</span><b>${fmt(p.amount)} ₸</b></div>
+    ${has?`<ol class="pay-steps">
+      <li>Открой Kaspi → Переводы → по номеру телефона</li>
+      <li>Номер: <code>${esc(cfg.kaspiPhone)}</code>${cfg.kaspiName?` (${esc(cfg.kaspiName)})`:""} <button class="link" data-act="copy" data-v="${esc(cfg.kaspiPhone)}" type="button">Скопировать</button></li>
+      <li>В комментарии укажи код: <code>${esc(p.code)}</code></li>
+      <li>Нажми «Я оплатил» — проверим перевод и поднимем план</li></ol>`
+      :`<p class="pay-warn">Оплата временно недоступна: номер для переводов ещё не указан. Напиши нам в Telegram, и мы поднимем план вручную.</p>`}
+    <div class="pay-status">${p.status==="pending"?"Статус: ждём оплату":"Статус: оплата отправлена, проверяем перевод"}</div>`;
+  $("boostPaid").hidden=!(has&&p.status==="pending");
+}
+$("boostPaid").onclick=async()=>{
+  const a=S.acts.find(x=>x.id===S.boostAct),p=a&&payOf(a);if(!p)return;
+  const ok=await act({action:"boost_paid",id:p.id},"Спасибо! Проверим перевод и поднимем план");
+  if(ok)renderBoost();
+};
+$("closeBoost").onclick=()=>{$("boostScrim").hidden=true;render();};
+
+/* ---------- profile sheet ---------- */
+function openProfile(){
+  const p=S.profile||{};$("pName").value=p.name||"";$("pContact").value=p.contact||"";
+  const r=relStats(S.me);
+  const created=S.acts.filter(a=>a.createdBy===S.me).length;
+  const joined=S.joins.filter(j=>j.uid===S.me).length;
+  $("pStats").innerHTML=`
+    <div class="stat"><b>${r.pct===null?"—":r.pct+"%"}</b><span>надёжность</span></div>
+    <div class="stat"><b>${created}</b><span>планов создано</span></div>
+    <div class="stat"><b>${joined}</b><span>раз присоединился</span></div>`;
+  $("pHint").textContent=r.pct===null?"Надёжность появится, когда организатор отметит, что ты пришёл.":`Пришёл на ${r.came} из ${r.done} встреч, отмеченных организаторами.`;
+  $("profileScrim").hidden=false;
+}
+$("profileForm").addEventListener("submit",e=>{
+  e.preventDefault();const name=$("pName").value.trim();
+  if(!name){toast("Имя не может быть пустым");return;}
+  S.profile={name,contact:$("pContact").value.trim()};LS.set("plusn_profile",S.profile);
+  $("profileScrim").hidden=true;renderMe();toast("Профиль сохранён");
+});
+$("closeProfile").onclick=()=>{$("profileScrim").hidden=true;};
+$("meBtn").onclick=openProfile;
+
+/* ---------- venues ---------- */
+$("venueBtn").onclick=()=>{$("vErr").textContent="";$("venueScrim").hidden=false;setTimeout(()=>$("vName").focus(),50);};
+$("closeVenue").onclick=()=>{$("venueScrim").hidden=true;};
+$("venueForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const lead={name:$("vName").value.trim(),type:$("vType").value,contact:$("vContact").value.trim(),note:$("vNote").value.trim(),intent:$("vIntent").checked};
+  if(!lead.name||!lead.contact){$("vErr").textContent="Укажи название заведения и контакт для связи.";return;}
+  const ok=await act({action:"venue_lead",lead},"Заявка отправлена. Свяжемся с вами в течение дня");
+  if(ok){$("venueScrim").hidden=true;["vName","vContact","vNote"].forEach(id=>$(id).value="");}
+});
+
+/* ---------- create form ---------- */
+const F={cat:"quiz",have:3,need:1};
+async function openSheet(){
+  const p=await ensureProfile();if(!p)return;
+  $("fErr").textContent="";
+  if(!$("fContact").value&&p.contact)$("fContact").value=p.contact;
+  const d=new Date(Date.now()+H);d.setMinutes(d.getMinutes()<30?30:60,0,0);
+  $("fTime").value=d.toTimeString().slice(0,5);$("fDay").value=d.getTime()>=dayStart(1)?"1":"0";
+  renderForm();renderVenueSelect();$("scrim").hidden=false;setTimeout(()=>$("fTitle").focus(),50);
+}
+function closeSheet(){$("scrim").hidden=true;}
+function renderForm(){
+  $("fCats").innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${F.cat===c.id}" data-fcat="${c.id}"><span aria-hidden="true">${c.e}</span>${c.n}</button>`).join("");
+  $("fNeed").innerHTML=[1,2,3,4].map(n=>`<button type="button" aria-pressed="${F.need===n}" data-fneed="${n}">+${n}</button>`).join("");
+  $("haveOut").textContent=F.have;
+}
+$("fDistrict").innerHTML=DISTRICTS.map(d=>`<option>${d}</option>`).join("");
+function renderVenueSelect(){
+  const has=S.venues.length>0;$("fVenueWrap").hidden=!has;
+  if(has){const cur=$("fVenue").value;$("fVenue").innerHTML=`<option value="">Другое место</option>`+S.venues.map(v=>`<option value="${esc(v.id)}">✓ ${esc(v.name)} · ${esc(v.district)}</option>`).join("");$("fVenue").value=cur;}
+  const pv=has&&$("fVenue").value;$("fPlaceWrap").hidden=!!pv;$("fDistrictWrap").hidden=!!pv;
+}
+$("fVenue").onchange=renderVenueSelect;
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const title=$("fTitle").value.trim(),place=$("fPlace").value.trim(),time=$("fTime").value,contact=$("fContact").value.trim();
+  if(!title){$("fErr").textContent="Напиши, что вы делаете — например, «Квиз, команда на 6».";$("fTitle").focus();return;}
+  if(!time){$("fErr").textContent="Укажи время начала.";return;}
+  const [hh,mm]=time.split(":").map(Number);const startsAt=dayStart(+$("fDay").value)+hh*H+mm*60e3;
+  if(startsAt<Date.now()-10*60e3){$("fErr").textContent="Это время уже прошло. Выбери позже или «Завтра».";return;}
+  const venueId=(!$("fVenueWrap").hidden&&$("fVenue").value)||"";
+  if(!place&&!venueId){$("fErr").textContent="Укажи место встречи — так людям проще решить.";$("fPlace").focus();return;}
+  if(!contact){$("fErr").textContent="Оставь контакт, чтобы участники могли тебе написать.";$("fContact").focus();return;}
+  $("fSubmit").disabled=true;
+  const ok=await act({action:"create",name:S.profile.name,act:{title,cat:F.cat,startsAt,venueId,place:place||(S.venues.find(v=>v.id===venueId)||{}).name||"",district:$("fDistrict").value,have:F.have,need:F.need,contact,note:$("fNote").value.trim()}});
+  $("fSubmit").disabled=false;
+  if(ok){closeSheet();["fTitle","fPlace","fNote"].forEach(id=>$(id).value="");S.view="mine";render();toast("Опубликовано! Поделись планом, чтобы места закрылись быстрее");window.scrollTo({top:$("list").offsetTop-80,behavior:"smooth"});}
+});
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.day){S.day=b.dataset.day;render();return;}
+  if(b.dataset.cat){S.cat=b.dataset.cat;render();return;}
+  if(b.dataset.fcat){F.cat=b.dataset.fcat;renderForm();return;}
+  if(b.dataset.fneed){F.need=+b.dataset.fneed;renderForm();return;}
+  const a=b.dataset.act;
+  if(a==="join") join(b.dataset.id);
+  else if(a==="leave") leave(b.dataset.id);
+  else if(a==="came") came(b.dataset.j,b.dataset.v==="1");
+  else if(a==="askdel"){S.confirmDel=b.dataset.id;render();}
+  else if(a==="undel"){S.confirmDel=null;render();}
+  else if(a==="del") del(b.dataset.id);
+  else if(a==="create") openSheet();
+  else if(a==="boost") openBoost(b.dataset.id);
+  else if(a==="share") share(b.dataset.id);
+  else if(a==="reset"){S.day="all";S.cat="all";S.dist="all";S.free=false;S.partner=false;render();}
+  else if(a==="partner"){S.partner=!S.partner;render();}
+  else if(a==="copy"){const v=b.dataset.v;try{navigator.clipboard.writeText(v).then(()=>toast("Скопировано"),()=>toast(v));}catch(_){toast(v);}}
+});
+$("findBtn").onclick=()=>{S.view="feed";render();$("feedView").scrollIntoView({behavior:"smooth",block:"start"});};
+$("createBtn").onclick=openSheet;
+$("tabFeed").onclick=()=>{S.view="feed";render();};
+$("tabMine").onclick=()=>{S.view="mine";render();};
+$("freeSw").onclick=()=>{S.free=!S.free;render();};
+$("closeSheet").onclick=closeSheet;
+document.querySelectorAll(".scrim").forEach(s=>s.addEventListener("click",e=>{if(e.target===s){s.hidden=true;if(s.id==="nameScrim"&&nameResolve){nameResolve(null);nameResolve=null;}}}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".scrim").forEach(s=>s.hidden=true);});
+$("haveMinus").onclick=()=>{F.have=Math.max(1,F.have-1);renderForm();};
+$("havePlus").onclick=()=>{F.have=Math.min(20,F.have+1);renderForm();};
+
+/* ---------- PWA ---------- */
+let installEvt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;$("installBtn").hidden=false;});
+$("installBtn").onclick=async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice;}catch(_){}installEvt=null;$("installBtn").hidden=true;};
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}
+
+/* ---------- deep link ---------- */
+function openDeepLink(){
+  const m=location.hash.match(/^#p-([a-z0-9]+)$/i);if(!m)return;
+  const id=m[1];if(!S.acts.some(a=>a.id===id))return;
+  S.view="feed";S.day="all";S.cat="all";S.dist="all";S.free=false;S.partner=false;S.highlight=id;render();
+  setTimeout(()=>{const el=document.getElementById("p-"+id);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},100);
+  setTimeout(()=>{S.highlight=null;},4000);
+}
+window.addEventListener("hashchange",openDeepLink);
+
+/* ---------- boot ---------- */
+renderMe();render();
+(async()=>{
+  try{applyData(await apiGet());S.mode="live";}
+  catch(e){
+    S.mode="local";const l=LS.get("plusn_local",{acts:[],joins:[]});applyData(l);
+    $("modeBanner").textContent=e.status===503
+      ?"Хранилище не подключено: планы сохраняются только на этом устройстве."
+      :"Нет связи с сервером: планы сохраняются только на этом устройстве.";
+    $("modeBanner").hidden=false;
+  }
+  render();openDeepLink();
+  if(S.mode==="live"){
+    const today=new Date().toISOString().slice(0,10);
+    if(LS.get("plusn_visit","")!==today){apiPost({action:"visit"}).then(()=>LS.set("plusn_visit",today)).catch(()=>{});}
+  }
+  setInterval(()=>{if(document.visibilityState==="visible")refresh();},5000);
+  setInterval(()=>{if(S.mode!=="live"&&!anySheetOpen())render();},60e3);
+})();
+})();
+
+</script>
+</body>
+</html>
