@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="+N — найди людей, которых не хватает для квиза, футбола, CS2, караоке и настолок в Алматы.">
-<meta name="theme-color" content="#2D55F5">
+<meta name="theme-color" content="#F2F2F7">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23FFCB2E'/><text x='32' y='44' font-family='Arial Black,sans-serif' font-size='30' text-anchor='middle' fill='%231A1400'>+N</text></svg>">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -13,7 +13,7 @@
 <title>+N — найди свой +1 · свободные места в квизах, футболе и караоке Алматы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap">
 <style>
 /* Layout: single phone-width app column, sticky header, feed of activity cards, bottom sheet for creating. */
 :root{
@@ -90,7 +90,7 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background
 .section-h span{font-size:13px;color:var(--muted)}
 .list{display:flex;flex-direction:column;gap:12px}
 
-.card{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:12px}
 .card-top{display:flex;gap:12px;align-items:flex-start}
 .cat-ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;font-size:22px}
 .card-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
@@ -180,7 +180,7 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background
 .share-row .link{text-decoration:none;color:var(--accent);font-weight:700;padding:2px 0}
 .boost-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface-2);border-radius:12px;padding:10px 12px}
 .boost-row small{color:var(--muted);font-size:12.5px}
-.venues{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:12px}
+.venues{background:var(--surface);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
 .venues h2{font-family:var(--f-display);font-size:18px;margin:0}
 .venues p{margin:0;color:var(--muted)}
 .offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -205,6 +205,110 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background
 .stats-link span{color:var(--accent)}
 .venues .links{display:flex;gap:10px;flex-wrap:wrap}
 a.btn{text-decoration:none}
+/* ===== iOS theme v3.2 ===== */
+.app{gap:16px;max-width:600px}
+header.top{padding-block:12px 0}
+.logo{font-size:22px}
+.me-btn{border:0;background:none;padding:0}.me-btn span{display:none}.me-btn img{width:34px;height:34px}
+.hero{gap:10px;padding-top:6px}
+.hero h1{font-size:34px;line-height:1.1}
+.hero p{font-size:16px}
+.btn-wide{width:100%;padding:14px;font-size:17px;margin-top:4px}
+.tabs{background:var(--surface-2);border:0;border-radius:10px;padding:2px;gap:0}
+.tabs button{padding:7px;font-size:14px;font-weight:600;color:var(--ink);border-radius:8px}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.free{padding:11px 16px}
+.free small{font-size:13px}
+.section-h h2{font-size:20px}
+.list{gap:10px}
+.card{padding:14px 16px;gap:10px}
+.card-top{gap:12px;align-items:center}
+.cat-ico{background:none;width:auto;height:auto;font-size:26px}
+.card h3{font-size:17px;font-weight:600}
+.meta{font-size:13px;gap:2px 8px}
+.meta span+span::before{content:"·";margin-right:8px;color:var(--muted)}
+.when{font-weight:500;color:var(--ink)}.when.soon{color:var(--ok)}
+.card-foot{border-top:0;padding-top:0}
+.card-foot .need{font-size:15px}
+.card-foot .need small{color:var(--muted);font-weight:400}
+.note{background:none;padding:0;color:var(--muted);font-size:14px}
+.share-row{margin-top:-2px}
+.share-row .link{color:var(--accent);font-weight:500;font-size:14px}
+.going{border-top:.5px solid var(--line)}
+.boost-row{background:none;padding:0}
+.group-h{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.02em;padding:6px 16px 0;margin-bottom:-10px}
+.group{background:var(--surface);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.row-link{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;color:var(--ink);text-decoration:none;font-size:16px;background:none;border:0;text-align:left;width:100%}
+.row-link+.row-link{box-shadow:inset 0 .5px 0 var(--line)}
+.row-link span{color:#C4C4C7;font-size:22px;line-height:1}
+.row-link:active{background:var(--surface-2)}
+.foot-note{font-size:12px}
+.contact{flex-wrap:nowrap;padding:10px 12px}
+.sheet{border-radius:14px 14px 0 0;background:var(--bg)}
+.sheet::before{content:"";align-self:center;width:36px;height:5px;border-radius:3px;background:rgba(60,60,67,.3);margin:-10px 0 -4px}
+.sheet .field input,.sheet .field select,.sheet .field textarea{background:var(--surface)}
+.cats button{background:var(--surface);border:0}
+.cats button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
+.seg button{background:var(--surface);border:0}
+.stepper button{background:var(--surface);border:0}
+.x{background:var(--surface-2);color:var(--muted)}
+.chips{gap:6px}
+
+:root,:root[data-theme="light"]{
+  --bg:#F2F2F7;--surface:#FFFFFF;--surface-2:rgba(118,118,128,.12);--line:rgba(60,60,67,.14);
+  --ink:#000000;--muted:#8A8A8E;--accent:#007AFF;--accent-ink:#FFFFFF;
+  --plus:#007AFF;--plus-ink:#FFFFFF;--tint:rgba(0,122,255,.10);
+  --ok:#248A3D;--ok-bg:rgba(52,199,89,.14);--warn:#C93400;--warn-bg:rgba(255,149,0,.14);--bad:#FF3B30;
+  --shadow:none;
+  --f-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,"Segoe UI",Roboto,sans-serif;
+  --f-body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#000000;--surface:#1C1C1E;--surface-2:rgba(118,118,128,.24);--line:rgba(84,84,88,.6);
+  --ink:#FFFFFF;--muted:#8E8E93;--accent:#0A84FF;--accent-ink:#FFFFFF;--plus:#0A84FF;--plus-ink:#FFFFFF;--tint:rgba(10,132,255,.18);
+  --ok:#30D158;--ok-bg:rgba(48,209,88,.16);--warn:#FF9F0A;--warn-bg:rgba(255,159,10,.16);--bad:#FF453A;--shadow:none;color-scheme:dark}}
+body{font-size:16px;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+h1,.hero h1{font-weight:700;letter-spacing:-.025em}
+h2,.section-h h2,.sheet-h h2,.venues h2{font-weight:600;letter-spacing:-.015em}
+.hero h1 mark,h1 mark{background:none;color:var(--accent);padding:0}
+.logo{font-family:var(--f-display);font-weight:700;letter-spacing:-.03em}
+.logo .n{background:none;color:var(--accent);padding:0}
+.card,.kpi,.stat,.venues,.mock,details,.stats-link,.free{box-shadow:none!important;border:0;border-radius:14px}
+.card.boosted{box-shadow:inset 0 0 0 1.5px var(--accent)!important}
+.card.hl{box-shadow:inset 0 0 0 2px var(--accent)!important}
+.btn{font-weight:600;border-radius:12px;border:0}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-plus,.btn-ghost{background:var(--surface-2);color:var(--accent);border:0}
+.btn-sm{border-radius:999px;padding:7px 14px;font-size:14px}
+.btn-ok{background:#34C759;color:#fff}.btn-bad{background:var(--bad);color:#fff}
+.need{font-family:var(--f-body);font-weight:600;font-size:15px;background:none;color:var(--accent);padding:0}
+.need.full{color:var(--muted);font-size:13px}
+.top-badge{background:var(--tint);color:var(--accent);text-transform:none;letter-spacing:0;font-weight:600}
+.partner{background:none;color:var(--accent);padding:0;font-weight:500;letter-spacing:0}
+.chip{border:0;background:var(--surface);font-weight:500;font-size:14px;padding:7px 14px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.seg button[aria-pressed="true"],.seg.plus button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.code-box{border:0;background:var(--surface-2)}
+.code-box b,.mock .code b{color:var(--ink);font-family:var(--f-body);font-weight:600;letter-spacing:.2em}
+.mock .code{border:0;background:var(--surface-2)}
+.contact{background:var(--surface-2);color:var(--ink)}
+.rel{background:none;color:var(--muted);font-weight:500;padding:0}
+.rel.low{background:none;color:var(--warn)}
+.stat b,.kpi b,.price b,.calc-out b,.offer b,.pay-sum b{font-family:var(--f-display);font-weight:700;letter-spacing:-.02em}
+.kpi span,.stat span{font-size:13px}
+.step::before{background:var(--tint);color:var(--accent);font-family:var(--f-body);border:0;border-radius:50%}
+.price.main{box-shadow:inset 0 0 0 1.5px var(--accent)!important}
+.price .tag{color:var(--accent)}
+.okmsg,.checked{color:var(--ok)}
+.pill{background:var(--surface-2)}.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.install{background:var(--accent);color:#fff}
+input[type=range]{accent-color:var(--accent)}
+.switch{background:rgba(120,120,128,.16)}.switch[aria-checked="true"]{background:#34C759}
+.field input,.field select,.field textarea{background:var(--surface-2);border:0;border-radius:10px}
+.field label,.lbl{text-transform:none;letter-spacing:0;font-weight:500;font-size:13px}
+th{text-transform:none;letter-spacing:0;font-weight:500;font-size:13px}
+.calc-out div,.mock{background:var(--surface-2)}
+.calc-out div{background:var(--bg)}
+nav.nav a{font-weight:500}
 </style>
 </head>
 <body>
@@ -217,12 +321,10 @@ a.btn{text-decoration:none}
   <div class="banner" id="modeBanner" hidden></div>
 
   <section class="hero">
-    <h1>Не хватает людей? Найди свой <mark>+N</mark></h1>
-    <p>Для тех, у кого уже есть план, но не хватает компании. Квиз, футбол, CS2, караоке и настолки рядом — сегодня и прямо сейчас.</p>
-    <div class="cta-row">
-      <button class="btn btn-primary" id="findBtn" type="button">Найти активность</button>
-      <button class="btn btn-plus" id="createBtn" type="button">+ Создать активность</button>
-    </div>
+    <h1>Найди свой <mark>+N</mark></h1>
+    <p>Квиз, футбол, CS2, караоке и настолки в Алматы — добери компанию или присоединись к тем, кому не хватает людей.</p>
+    <button class="btn btn-primary btn-wide" id="createBtn" type="button">Создать план</button>
+    <button id="findBtn" type="button" hidden></button>
   </section>
 
   <div class="tabs" role="tablist">
@@ -244,30 +346,22 @@ a.btn{text-decoration:none}
   </section>
   <div class="list" id="list"></div>
 
-  <section class="stats" aria-label="Статистика пилота">
-    <div class="stat"><b id="stActs">0</b><span>активностей создано</span></div>
-    <div class="stat"><b id="stSeats">0</b><span>мест закрыто через +N</span></div>
-    <div class="stat"><b id="stFill">—</b><span>свободных мест заполнено</span></div>
+  <section class="stats" aria-label="Статистика пилота" hidden>
+    <div class="stat"><b id="stActs">0</b></div><div class="stat"><b id="stSeats">0</b></div><div class="stat"><b id="stFill">—</b></div>
   </section>
-  <a class="stats-link" href="/stats.html">Открытая статистика пилота <span>→</span></a>
-
-  <section class="venues" id="venues">
-    <h2>Для заведений</h2>
-    <p>Квиз-бары, мини-поля, караоке, антикафе и компьютерные клубы: мы приводим людей, которых не хватает командам, и закрываем пустые места на ваших играх. Каждого гостя подтверждаем кодом на входе.</p>
-    <div class="offer">
-      <div><b>7 дней</b><span>бесплатный пилот с отчётом, сколько гостей мы привели</span></div>
-      <div><b>5%</b><span>с чека только тех гостей, кто пришёл через +N и отметился по коду</span></div>
-      <div><b>10 000 ₸</b><span>в месяц — по желанию: ваши игры первыми в ленте</span></div>
-    </div>
-    <div class="links"><button class="btn btn-primary" id="venueBtn" type="button">Подключить заведение</button><a class="btn btn-ghost" href="/venues.html">Подробнее и калькулятор</a></div>
-  </section>
-  <p class="foot-note">+N · Алматы · KBTU · v3 · <a href="/stats.html" style="color:inherit">статистика</a> · <a href="/venues.html" style="color:inherit">заведениям</a></p>
+  <div class="group-h">Ещё</div>
+  <nav class="group">
+    <a class="row-link" href="/stats.html">Статистика пилота<span aria-hidden="true">›</span></a>
+    <a class="row-link" href="/venues.html">Для заведений<span aria-hidden="true">›</span></a>
+    <button class="row-link" id="venueBtn" type="button">Подключить заведение<span aria-hidden="true">›</span></button>
+  </nav>
+  <p class="foot-note">+N · Алматы</p>
 </div>
 
 <div class="scrim" id="scrim" hidden>
   <form class="sheet" id="form" novalidate>
     <div class="sheet-h">
-      <div><h2>Новая активность</h2><small>Займёт 30 секунд</small></div>
+      <div><h2>Новый план</h2><small>Займёт 30 секунд</small></div>
       <button class="x" type="button" id="closeSheet" aria-label="Закрыть">×</button>
     </div>
     <div class="field"><span class="lbl">Категория</span><div class="cats" id="fCats"></div></div>
@@ -424,7 +518,7 @@ function avatarFor(name){
   if(avaCache[name])return avaCache[name];
   const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d");
   let h=0;for(const ch of name)h=(h*31+ch.charCodeAt(0))%360;
-  x.fillStyle=name==="?"?"#9AA3C2":`hsl(${h} 55% 52%)`;x.fillRect(0,0,64,64);x.fillStyle="#fff";x.font="700 30px Manrope, sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText((name[0]||"?").toUpperCase(),32,35);
+  x.fillStyle=name==="?"?"#A8A29E":`hsl(${h} 12% 42%)`;x.fillRect(0,0,64,64);x.fillStyle="#fff";x.font="700 30px Manrope, sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText((name[0]||"?").toUpperCase(),32,35);
   return avaCache[name]=c.toDataURL();
 }
 function relStats(uid){
@@ -507,16 +601,16 @@ function cardHtml(a){
   for(let i=0;i<Math.min(js.length,a.need);i++)dots.push(`<span class="dot joined" title="Присоединился через +N"></span>`);
   for(let i=0;i<l;i++)dots.push(`<span class="dot open" title="Свободное место"></span>`);
   let action;
-  if(mine) action=`<span class="badge">твой план</span>`;
+  if(mine) action=`<span class="meta">Твой план</span>`;
   else if(mj) action=`<button class="btn btn-ghost btn-sm" data-act="leave" data-id="${esc(a.id)}" type="button">Не смогу</button>`;
-  else if(past) action=`<span class="badge">завершено</span>`;
-  else if(l===0) action=`<span class="badge">компания собрана</span>`;
+  else if(past) action="";
+  else if(l===0) action="";
   else action=`<button class="btn btn-primary btn-sm" data-act="join" data-id="${esc(a.id)}" type="button">Иду</button>`;
   const codeBox=(mj&&a.venueId&&mj.code)?(mj.checkedIn?`<div class="contact"><span>Ты отмечен в заведении. Хорошей игры!</span></div>`:`<div class="code-box"><span>Код гостя — назови его на входе или кассе, чтобы заведение отметило визит</span><b>${esc(mj.code)}</b></div>`):"";
-  const contact=(mj&&!mine&&a.contact)?`<div class="contact"><span>Ты в компании. Напиши организатору: <code>${esc(a.contact)}</code></span><button class="btn btn-ghost btn-sm" data-act="copy" data-v="${esc(a.contact)}" type="button">Скопировать</button></div>`:"";
+  const contact=(mj&&!mine&&a.contact)?`<div class="contact"><span>Организатор: <code>${esc(a.contact)}</code></span><button class="link" data-act="copy" data-v="${esc(a.contact)}" type="button" style="color:var(--accent);text-decoration:none;font-weight:500">Скопировать</button></div>`:"";
   const link=location.origin+location.pathname+"#p-"+a.id;
   const shareTxt=`${c.n}: ${a.title}. ${w.main}, ${a.place}. Не хватает +${l} — присоединяйся в +N`;
-  const share=(!past&&l>0)?`<div class="share-row"><button class="link" data-act="share" data-id="${esc(a.id)}" type="button">Поделиться</button><a class="link" href="https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(shareTxt)}" target="_blank" rel="noopener">Отправить в Telegram</a></div>`:"";
+  const share=(!past&&l>0)?`<div class="share-row"><button class="link" data-act="share" data-id="${esc(a.id)}" type="button">Поделиться</button></div>`:"";
   let going="";
   if(mine){
     const rows=js.map(j=>{
@@ -533,18 +627,16 @@ function cardHtml(a){
     <div class="card-top">
       <div class="cat-ico" aria-hidden="true">${c.e}</div>
       <div class="card-main">
-        <div class="meta"><span>${esc(c.n)}</span>${a.venueId?`<span class="partner" title="Заведение-партнёр: гостей отмечают по коду">✓ Партнёр +N</span>`:""}${a.boosted?`<span class="top-badge">Топ</span>`:""}</div>
+        <div class="meta"><span>${esc(c.n)}</span>${a.venueId?`<span class="partner" title="Заведение-партнёр: гостей отмечают по коду">Партнёр +N</span>`:""}${a.boosted?`<span class="top-badge">Топ</span>`:""}</div>
         <h3>${esc(a.title)}</h3>
         <div class="meta"><span class="when ${w.soon?"soon":""}">${esc(w.main)}${w.rel?` · ${esc(w.rel)}`:""}</span></div>
-        <div class="meta"><span>📍 ${esc(a.place)}</span><span>${esc(a.district)}</span></div>
+        <div class="meta"><span>${esc(a.place)}</span><span>${esc(a.district)}</span><span>${esc(String(a.createdBy).startsWith("venue:")?"от заведения":a.createdByName||"")}</span></div>
       </div>
-      ${l>0&&!past?`<div class="need" title="Не хватает">+${l}</div>`:(l===0?`<div class="need full">Собрались</div>`:"")}
     </div>
-    <div class="seats"><div class="dots" aria-hidden="true">${dots.join("")}</div><small>${a.have+Math.min(js.length,a.need)} из ${a.have+a.need} в компании</small></div>
     ${a.note?`<div class="note">${esc(a.note)}</div>`:""}
     ${contact}
     ${codeBox}
-    <div class="card-foot">${personHtml(a.createdBy,a.createdByName,`<span class="meta">организатор</span>`)}${action}</div>
+    <div class="card-foot"><span class="need${l===0?" full":""}">${l>0&&!past?`Не хватает ${l}`:(l===0?"Компания собрана":"Завершено")}<small> · ${a.have+Math.min(js.length,a.need)} из ${a.have+a.need}</small></span>${action}</div>
     ${share}
     ${going}
   </article>`;
@@ -552,10 +644,10 @@ function cardHtml(a){
 function renderChips(){
   const days=[["all","Все дни"],["today","Сегодня"],["tomorrow","Завтра"]];
   $("dayChips").innerHTML=days.map(([v,n])=>`<button class="chip" aria-pressed="${S.day===v}" data-day="${v}" type="button">${n}</button>`).join("")+
-    (S.venues.length?`<button class="chip" aria-pressed="${S.partner}" data-act="partner" type="button">✓ Партнёры +N</button>`:"")+`<label class="chip chip-select"><span class="sr">Район</span><select id="distSel" aria-label="Район">${["all",...DISTRICTS].map(d=>`<option value="${d}"${S.dist===d?" selected":""}>${d==="all"?"Все районы":d}</option>`).join("")}</select></label>`;
+    (S.venues.length?`<button class="chip" aria-pressed="${S.partner}" data-act="partner" type="button">Партнёры +N</button>`:"")+`<label class="chip chip-select"><span class="sr">Район</span><select id="distSel" aria-label="Район">${["all",...DISTRICTS].map(d=>`<option value="${d}"${S.dist===d?" selected":""}>${d==="all"?"Все районы":d}</option>`).join("")}</select></label>`;
   $("distSel").onchange=e=>{S.dist=e.target.value;render();};
   $("catChips").innerHTML=`<button class="chip" aria-pressed="${S.cat==="all"}" data-cat="all" type="button">Все</button>`+
-    CATS.map(c=>`<button class="chip" aria-pressed="${S.cat===c.id}" data-cat="${c.id}" type="button">${c.e} ${c.n}</button>`).join("");
+    CATS.map(c=>`<button class="chip" aria-pressed="${S.cat===c.id}" data-cat="${c.id}" type="button">${c.n}</button>`).join("");
   $("freeSw").setAttribute("aria-checked",S.free);
 }
 let tt;function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2800);}

@@ -1,5 +1,5 @@
 // +N service worker: приложение открывается даже при плохом интернете.
-const CACHE = "plusn-v3";
+const CACHE = "plusn-v3-2";
 const SHELL = ["/", "/index.html", "/stats.html", "/venues.html", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
