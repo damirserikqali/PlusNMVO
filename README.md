@@ -52,3 +52,4 @@ api/admin.js          API панели команды
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | уже добавлены Upstash |
 
 Данные из v2 сохраняются: формат базы совместим.
+ 
