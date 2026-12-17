@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>+N — найди свой +1 · стартап из Алматы</title>
+<meta name="description" content="+N помогает быстро найти 1–3 человека, которых не хватает для квиза, футбола, CS2, караоке и настолок в Алматы.">
+<meta name="theme-color" content="#F2F2F7">
+<meta property="og:title" content="+N — найди свой +1">
+<meta property="og:image" content="img/app-feed.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="alternate" hreflang="ru" href="?lang=ru"><link rel="alternate" hreflang="en" href="?lang=en"><link rel="alternate" hreflang="kk" href="?lang=kz">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+// Заполните, когда появятся: ссылки и контакты показываются только если не пустые.
+window.SITE = {
+  app: "https://plusn-app.vercel.app",
+  youtubeId: "",          // например "ejKV_ez1qnc" — тогда вместо файла video/plusn.mp4 покажется YouTube
+  deckPdf: "",            // ссылка на PDF презентации
+  email: "", telegram: "", instagram: "", phone: ""
+};
+</script>
+<script src="assets/site-i18n.js"></script>
+<script src="assets/i18n.js"></script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">+<span>N</span></a>
+    <nav class="nav-links" id="links">
+      <a href="#project" data-i18n="nav.project"></a>
+      <a href="#team" data-i18n="nav.team"></a>
+      <a href="#gallery" data-i18n="nav.gallery"></a>
+      <a href="#news" data-i18n="nav.news"></a>
+      <a href="#segments" data-i18n="nav.segments"></a>
+      <a href="#contacts" data-i18n="nav.contacts"></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Language"><button data-lang="ru" type="button">RU</button><button data-lang="en" type="button">EN</button><button data-lang="kz" type="button">KZ</button></div>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow" data-i18n="hero.eyebrow"></div>
+        <h1 data-i18n="hero.title"></h1>
+        <p class="lead" data-i18n="hero.lead"></p>
+        <div class="btns"><a class="btn btn-primary js-app" href="https://plusn-app.vercel.app" data-i18n="hero.cta1"></a><a class="btn btn-ghost" href="#video" data-i18n="hero.cta2"></a></div>
+      </div>
+      <div class="phone"><img src="img/app-feed.jpg" alt="" width="390" height="844"></div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap grid g4">
+      <div class="card"><div class="num">14</div><span class="muted" data-i18n="stat.1"></span></div>
+      <div class="card"><div class="num">4,4</div><span class="muted" data-i18n="stat.2"></span></div>
+      <div class="card"><div class="num">12</div><span class="muted" data-i18n="stat.3"></span></div>
+      <div class="card"><div class="num">5%</div><span class="muted" data-i18n="stat.4"></span></div>
+    </div>
+  </section>
+
+  <section id="project">
+    <div class="wrap">
+      <div class="sec-h"><div class="eyebrow" data-i18n="idea.eyebrow"></div><h2 data-i18n="idea.title"></h2><p class="lead" data-i18n="idea.lead"></p></div>
+      <div class="grid g2">
+        <div class="card"><div class="ico">!</div><h3 data-i18n="idea.p.h"></h3><p class="muted" data-i18n="idea.p.t"></p></div>
+        <div class="card"><div class="ico">+</div><h3 data-i18n="idea.s.h"></h3><p class="muted" data-i18n="idea.s.t"></p></div>
+        <div class="card"><div class="ico">₸</div><h3 data-i18n="idea.m.h"></h3><p class="muted" data-i18n="idea.m.t"></p></div>
+        <div class="card"><div class="ico">◎</div><h3 data-i18n="idea.k.h"></h3><p class="muted" data-i18n="idea.k.t"></p></div>
+      </div>
+      <h3 style="margin:48px 0 16px;font-size:24px" data-i18n="how.title"></h3>
+      <div class="grid g3 steps">
+        <div class="card step"><h3 data-i18n="how.1.h"></h3><p class="muted" data-i18n="how.1.t"></p></div>
+        <div class="card step"><h3 data-i18n="how.2.h"></h3><p class="muted" data-i18n="how.2.t"></p></div>
+        <div class="card step"><h3 data-i18n="how.3.h"></h3><p class="muted" data-i18n="how.3.t"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="video" class="tight">
+    <div class="wrap">
+      <div class="sec-h"><div class="eyebrow" data-i18n="video.eyebrow"></div><h2 data-i18n="video.title"></h2><p class="lead" data-i18n="video.lead"></p></div>
+      <div class="video" id="videoBox"><video controls preload="metadata" playsinline poster="video/poster.jpg" src="video/plusn.mp4"></video></div>
+    </div>
+  </section>
+
+  <section id="deck">
+    <div class="wrap">
+      <div class="sec-h"><div class="eyebrow" data-i18n="deck.eyebrow"></div><h2 data-i18n="deck.title"></h2><p class="lead"><span data-i18n="deck.lead"></span> <a id="deckPdf" hidden target="_blank" rel="noopener" data-i18n="deck.pdf"></a></p></div>
+      <div class="deck">
+        <div class="slides" id="slides" tabindex="0" aria-roledescription="carousel"></div>
+        <div class="deck-nav"><button type="button" id="prev" aria-label="Previous">‹</button><div class="dots" id="dots"></div><button type="button" id="next" aria-label="Next">›</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <div class="sec-h"><div class="eyebrow" data-i18n="team.eyebrow"></div><h2 data-i18n="team.title"></h2><p class="lead" data-i18n="team.lead"></p></div>
+      <div class="grid g3" id="teamGrid"></div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-h"><div class="eyebrow" data-i18n="gal.eyebrow"></div><h2 data-i18n="gal.title"></h2></div>
+      <div class="gallery" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-h"><div class="eyebrow" data-i18n="news.eyebrow"></div><h2 data-i18n="news.title"></h2></div>
+      <div class="news" id="newsList"></div>
+    </div>
+  </section>
+
+  <section id="segments">
+    <div class="wrap">
+      <div class="sec-h"><div class="eyebrow" data-i18n="seg.eyebrow"></div><h2 data-i18n="seg.title"></h2><p class="lead" data-i18n="seg.lead"></p></div>
+      <div class="grid g4" id="segGrid"></div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap">
+      <div class="sec-h"><div class="eyebrow" data-i18n="contacts.eyebrow"></div><h2 data-i18n="contacts.title"></h2><p class="lead" data-i18n="contacts.lead"></p></div>
+      <div class="contacts">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="list" id="contactList"></div>
+          <form class="card form" id="cf" novalidate>
+            <div class="field"><label for="cfName" data-i18n="f.name"></label><input id="cfName" maxlength="60" autocomplete="name"></div>
+            <div class="field"><label for="cfContact" data-i18n="f.contact"></label><input id="cfContact" maxlength="80"></div>
+            <div class="field"><label for="cfMsg" data-i18n="f.msg"></label><textarea id="cfMsg" rows="3" maxlength="300"></textarea></div>
+            <div class="err" id="cfErr" role="alert"></div>
+            <div><button class="btn btn-primary btn-sm" type="submit" data-i18n="f.send"></button></div>
+            <p class="ok" id="cfOk" hidden data-i18n="f.ok"></p>
+          </form>
+        </div>
+        <div class="map"><iframe title="KBTU" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=76.9385%2C43.2485%2C76.9515%2C43.2565&amp;layer=mapnik&amp;marker=43.25255%2C76.94505"></iframe></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span data-i18n="foot.l"></span><span><a class="js-app" href="https://plusn-app.vercel.app/stats.html" data-path="/stats.html" data-i18n="foot.stats"></a> · <a class="js-app" href="https://plusn-app.vercel.app/venues.html" data-path="/venues.html" data-i18n="foot.venues"></a></span></div></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const t=k=>PlusI18n.t(k);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const S=window.SITE;
+const sameHost=location.host==="plusn-app.vercel.app";
+const appUrl=p=>(sameHost?"":S.app)+(p||"/");
+document.querySelectorAll(".js-app").forEach(a=>a.href=appUrl(a.dataset.path||"/"));
+if(S.youtubeId)$("videoBox").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(S.youtubeId)}" title="+N" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+if(S.deckPdf){$("deckPdf").href=S.deckPdf;$("deckPdf").hidden=false;}
+const shots=[["app-feed.jpg",""],["app-list.jpg",""],["app-dark.jpg",""],["app-create.jpg",""],["venue-panel.jpg",""],["stats.jpg",""],["venues-page.jpg","wide"]];
+let slide=0;
+function render(){
+  const deck=t("deck")||[];
+  $("slides").innerHTML=deck.map((s,i)=>`<div class="slide" role="group" aria-label="${i+1} / ${deck.length}"><div class="tag">${esc(s.tag)}</div><h3>${esc(s.title)}</h3>${s.body}</div>`).join("");
+  $("dots").innerHTML=deck.map((_,i)=>`<i class="${i===slide?"on":""}"></i>`).join("");
+  $("teamGrid").innerHTML=(t("team")||[]).map(m=>{
+    const initials=m.name.split(" ").map(w=>w[0]).slice(0,2).join("");
+    const av=m.img?`<img class="avatar" src="${esc(m.img)}" alt="${esc(m.name)}" width="88" height="88">`:`<div class="avatar" aria-hidden="true">${esc(initials)}</div>`;
+    return `<div class="card member">${av}<h3>${esc(m.name)}</h3><div class="role">${esc(m.role)}</div><ul>${m.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`;}).join("");
+  const caps=t("gallery")||[];
+  $("galleryGrid").innerHTML=shots.map(([f,c],i)=>`<figure class="${c}" data-src="img/${f}"><img src="img/${f}" alt="${esc(caps[i])}" loading="lazy"><figcaption>${esc(caps[i])}</figcaption></figure>`).join("");
+  $("newsList").innerHTML=(t("news")||[]).map(n=>`<article><time>${esc(n.date)}</time><div><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p></div></article>`).join("");
+  $("segGrid").innerHTML=(t("segs")||[]).map(s=>`<a class="card seg-card" href="lp/${s.id}.html?lang=${PlusI18n.lang}"><h3>${esc(s.h)}</h3><p class="muted">${esc(s.t)}</p><span class="go">${esc(t("seg.go"))}</span></a>`).join("");
+  const rows=[["c.addr",t("c.addr.v"),""],["c.site","plusn-app.vercel.app",S.app]];
+  if(S.email)rows.push(["c.email",S.email,"mailto:"+S.email]);
+  if(S.telegram)rows.push(["c.tg",S.telegram,"https://t.me/"+S.telegram.replace(/^@/,"")]);
+  if(S.instagram)rows.push(["c.ig",S.instagram,"https://instagram.com/"+S.instagram.replace(/^@/,"")]);
+  if(S.phone)rows.push(["c.phone",S.phone,"tel:"+S.phone.replace(/[^+\d]/g,"")]);
+  $("contactList").innerHTML=rows.map(([k,v,h])=>h?`<a href="${esc(h)}" target="_blank" rel="noopener"><span>${esc(t(k))}</span>${esc(v)}</a>`:`<div><span>${esc(t(k))}</span>${esc(v)}</div>`).join("");
+}
+document.addEventListener("langchange",render);
+const sl=()=>$("slides");
+function go(i){const n=sl().children.length;slide=Math.max(0,Math.min(n-1,i));sl().scrollTo({left:slide*(sl().clientWidth+16),behavior:"smooth"});}
+$("prev").onclick=()=>go(slide-1);$("next").onclick=()=>go(slide+1);
+$("slides").addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(slide+1);if(e.key==="ArrowLeft")go(slide-1);});
+$("slides").addEventListener("scroll",()=>{const i=Math.round(sl().scrollLeft/(sl().clientWidth+16));if(i!==slide){slide=i;[...$("dots").children].forEach((d,j)=>d.className=j===i?"on":"");}},{passive:true});
+document.addEventListener("click",e=>{
+  const f=e.target.closest("#galleryGrid figure");
+  if(f){const lb=document.createElement("div");lb.className="lightbox";lb.innerHTML=`<img src="${f.dataset.src}" alt="">`;lb.onclick=()=>lb.remove();document.body.appendChild(lb);}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelector(".lightbox")?.remove();});
+let uid;try{uid=JSON.parse(localStorage.getItem("plusn_uid")||"null");}catch(_){}
+if(!uid){uid="u"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);try{localStorage.setItem("plusn_uid",JSON.stringify(uid));}catch(_){}}
+$("cf").addEventListener("submit",async e=>{
+  e.preventDefault();$("cfErr").textContent="";
+  const name=$("cfName").value.trim(),contact=$("cfContact").value.trim();
+  if(!name||!contact){$("cfErr").textContent=t("f.err");return;}
+  try{
+    const r=await fetch(appUrl("/api/data"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"venue_lead",uid,lead:{name,contact,type:"Сообщение с сайта",note:$("cfMsg").value.trim()}})});
+    if(!r.ok)throw 0;$("cf").reset();$("cfOk").hidden=false;
+  }catch(_){$("cfErr").textContent=t("f.net");}
+});
+})();
+</script>
+</body>
+</html>
